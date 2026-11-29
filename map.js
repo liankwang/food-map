@@ -1,3 +1,11 @@
+import { text, reviewParagraph, showMapDialog } from './dom.js';
+import { reviewCard } from './place-popup.js';
+import { tastingButton } from './tasting-article.js';
+import { keepPopupClearOfOverlays, POPUP_WIDTH } from './popup-layout.js';
+import { createPinIcons } from './pin-icons.js';
+
+const PHILADELPHIA_CENTER = [39.9495, -75.1719];
+const CITY_ZOOM = 16;
 const status = document.querySelector('#status');
 
 function showStatus(message) {
@@ -6,39 +14,9 @@ function showStatus(message) {
 }
 
 async function readJSON(path) {
-  const response = await fetch(path);
+  const response = await fetch(path, { cache: 'no-cache' });
   if (!response.ok) throw new Error(path);
   return response.json();
-}
-
-function text(tag, value, className = '') {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.textContent = value;
-  return node;
-}
-
-function reviewCard(place) {
-  const card = document.createElement('div');
-  card.className = 'entry';
-  const address = text('a', place.address, 'street');
-  address.href = 'https://www.google.com/maps/search/?api=1&query=' +
-    encodeURIComponent(place.name + ', ' + place.address);
-  address.target = '_blank';
-  address.rel = 'noopener';
-  card.append(text('h3', place.name), address);
-  if (place.photo) {
-    const photo = document.createElement('img');
-    photo.className = 'review-photo';
-    photo.alt = place.photoAlt || place.name;
-    photo.src = place.photo;
-    card.append(photo);
-  }
-  if (place.review) card.append(text('p', place.review));
-
-  const visitCount = place.visitCountLabel ?? place.visits?.length ?? (place.date ? 1 : 0);
-  card.append(text('p', `Times we’ve been: ${visitCount}`, 'visit-count'));
-  return card;
 }
 
 async function addStreetMap(map) {
@@ -74,30 +52,178 @@ async function addStreetMap(map) {
   brand.addTo(map);
 }
 
+const filters = {
+  all: { description: 'See all the places we’ve been...', matches: () => true },
+  spots: { description: 'We like food a lot. Here are some of our favorite places.', matches: place => place.ourSpot === true },
+  croissants: { description: 'Lian is a big croissant fan. Jasper has recently been brought aboard the croissant ship.',
+    matches: place => place.visits?.some(visit => visit.food === 'Croissant') },
+  chinese: { description: 'Chinese food spots we’ve visited',
+    matches: place => place.categories?.includes('Chinese') ||
+      place.visits?.some(visit => visit.food === 'Chinese') }
+};
+
+const categorySlugs = { all: 'all', spots: 'favorites', croissants: 'croissants', chinese: 'chinese' };
+
+const regionLabels = { philly: 'Philly', bayArea: 'the Bay Area', newYork: 'New York' };
+
+function placeRegion({ place }) {
+  return place.address.endsWith(', CA') ? 'bayArea' :
+    place.address.endsWith(', NY') ? 'newYork' : 'philly';
+}
+
+function openPlaceList(map, category, filter, region, entries) {
+  const dialog = document.querySelector('#place-list-dialog');
+  const title = category === 'All' ? 'All places' : category;
+  dialog.querySelector('h2').textContent = `${title} in ${region}`;
+  const content = dialog.querySelector('#place-list-content');
+  content.replaceChildren();
+  if (entries.length) {
+    const sortedEntries = [...entries].sort((a, b) => a.place.name.localeCompare(b.place.name, 'en'));
+    for (const { place, marker } of sortedEntries) {
+      const section = document.createElement('section');
+      const { review } = { ...place, ...place.popupByFilter?.[filter] };
+      const heading = document.createElement('h3');
+      const button = text('button', place.name, 'place-list-link');
+      button.type = 'button';
+      button.onclick = () => {
+        dialog.close();
+        map.setView(marker.getLatLng(), CITY_ZOOM, { animate: false });
+        marker.openPopup();
+      };
+      heading.append(button);
+      section.append(heading);
+      if (review) section.append(reviewParagraph(review));
+      content.append(section);
+    }
+  } else {
+    content.append(text('p', 'No places in this category here yet.'));
+  }
+  showMapDialog(dialog);
+}
+
+function setUpFilters(map, entries, placesById, tastings, icons) {
+  const buttons = [...document.querySelectorAll('[data-filter]')];
+  const description = document.querySelector('#filter-description');
+  const panel = document.querySelector('#filter-places');
+  const panelBox = panel.closest('.map-info');
+  const regionList = document.querySelector('#region-places');
+  const regionPanel = regionList.closest('.region-panel');
+  const title = document.querySelector('main > header');
+  const pins = L.layerGroup().addTo(map);
+
+  function frameRegion(places) {
+    const bounds = map.getContainer().getBoundingClientRect();
+    const top = Math.ceil(title.getBoundingClientRect().bottom - bounds.top) + 24;
+    const panelTop = Math.min(panelBox.getBoundingClientRect().top, regionPanel.getBoundingClientRect().top);
+    const bottom = Math.ceil(bounds.bottom - panelTop) + 24;
+    map.closePopup();
+    map.fitBounds(places.map(({ marker }) => marker.getLatLng()), {
+      paddingTopLeft: [28, top],
+      paddingBottomRight: [28, Math.min(bottom, Math.max(24, bounds.height - top - 80))],
+      maxZoom: CITY_ZOOM
+    });
+  }
+
+  function select(filter) {
+    const { description: caption, matches } = filters[filter];
+    buttons.forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === filter));
+    description.textContent = caption;
+    const previousFilter = panelBox.dataset.filter;
+    panelBox.dataset.filter = filter;
+    map.closePopup();
+    if (previousFilter && previousFilter !== filter) {
+      map.setView(PHILADELPHIA_CENTER, CITY_ZOOM, { animate: false });
+    }
+    pins.clearLayers();
+    panel.replaceChildren();
+    regionList.replaceChildren();
+    const visible = entries.filter(({ place }) => matches(place));
+    for (const { place, marker } of visible) {
+      let card;
+      marker.setIcon(icons[filter]);
+      marker.setPopupContent(() => card ??= reviewCard(place, filter, placesById, tastings));
+      pins.addLayer(marker);
+    }
+
+    if (filter === 'croissants') {
+      const list = document.createElement('ul');
+      for (const tasting of tastings) {
+        const item = document.createElement('li');
+        item.append(tastingButton(tasting, placesById));
+        list.append(item);
+      }
+      panel.append(list);
+    }
+
+    const category = buttons.find(button => button.dataset.filter === filter).textContent;
+    for (const [region, label] of Object.entries(regionLabels)) {
+      const places = visible.filter(entry => placeRegion(entry) === region);
+      const showEmptyRegion = filter === 'spots' && region !== 'newYork';
+      if (!places.length && !showEmptyRegion) continue;
+      const target = places.length ? places : entries.filter(entry => placeRegion(entry) === region);
+      if (!target.length) continue;
+      const button = text('button', label);
+      button.type = 'button';
+      button.onclick = () => frameRegion(target);
+      const listButton = text('button', '(view list)', 'view-list');
+      listButton.type = 'button';
+      listButton.setAttribute('aria-label', `View list for ${label}`);
+      listButton.setAttribute('aria-haspopup', 'dialog');
+      listButton.onclick = () => openPlaceList(map, category, filter, label, places);
+      const row = document.createElement('div');
+      row.className = 'region-row';
+      row.append(button, listButton);
+      regionList.append(row);
+    }
+  }
+
+  const defaultFilter = buttons.find(button => button.getAttribute('aria-pressed') === 'true').dataset.filter;
+  function selectFromUrl() {
+    const category = new URL(location.href).searchParams.get('category');
+    const filter = Object.keys(categorySlugs).find(key => categorySlugs[key] === category) ?? defaultFilter;
+    if (panelBox.dataset.filter !== filter || !regionList.hasChildNodes()) select(filter);
+  }
+
+  for (const button of buttons) {
+    button.onclick = () => {
+      const filter = button.dataset.filter;
+      if (panelBox.dataset.filter === filter) return;
+      const url = new URL(location.href);
+      url.searchParams.set('category', categorySlugs[filter]);
+      history.pushState(null, '', url);
+      select(filter);
+    };
+  }
+  window.addEventListener('popstate', selectFromUrl);
+  selectFromUrl();
+}
+
 async function start() {
-  const places = await readJSON('./places.json');
   if (!window.L) {
     showStatus('The map could not load. Check your connection and reload.');
     return;
   }
-  const map = L.map('map');
-  for (const place of places) {
-    const icon = L.divIcon({
-      className: '', html: '<span class="pin" aria-hidden="true"></span>',
-      iconSize: [28, 34], iconAnchor: [14, 33], popupAnchor: [0, -29]
+  const [places, tastings] = await Promise.all([
+    readJSON('./places.json'), readJSON('./tastings.json')
+  ]);
+  const placesById = new Map(places.filter(place => place.id).map(place => [place.id, place]));
+  const map = L.map('map').setView(PHILADELPHIA_CENTER, CITY_ZOOM);
+  keepPopupClearOfOverlays(map);
+  const icons = createPinIcons(L);
+  const entries = places.filter(place => !place.hidden).map(place => {
+    const marker = L.marker([place.latitude, place.longitude], {
+      icon: icons.all, title: place.name, alt: place.name
+    }).bindPopup('', {
+      autoPan: false, minWidth: POPUP_WIDTH, maxWidth: POPUP_WIDTH,
+      maxHeight: Math.min(420, Math.floor(map.getSize().y * .55))
     });
-    L.marker([place.latitude, place.longitude], {
-      icon, title: place.name, alt: place.name
-    }).addTo(map).bindPopup(reviewCard(place), {
-      maxWidth: 300, maxHeight: Math.min(420, Math.floor(map.getSize().y * .55))
-    }).on('popupopen', ({ popup }) => {
-      const card = popup.getContent();
-      const photo = card.querySelector('img');
-      if (photo) photo.onload = () => popup.update();
-    });
-  }
-  map.setView([39.9495, -75.1719], 16);
+    return { place, marker };
+  });
+  setUpFilters(map, entries, placesById, tastings, icons);
   await addStreetMap(map);
 }
 
-start().catch(() => showStatus('The food map could not start. Check places.json and reload.'));
+start().catch(error => {
+  console.error('Food map initialization failed:', error);
+  showStatus('The food map could not start. Check places.json and tastings.json, then reload.');
+});

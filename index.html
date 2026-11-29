@@ -16,11 +16,46 @@
   <main>
     <header>
       <h1>Jasper &amp; Lian’s Food Map</h1>
+      <nav class="filters" aria-label="Filter places">
+        <button type="button" data-filter="all" aria-pressed="false">All</button>
+        <button type="button" data-filter="spots" aria-pressed="true">Favorites</button>
+        <button type="button" data-filter="croissants" aria-pressed="false">Croissants</button>
+        <button type="button" data-filter="chinese" aria-pressed="false">Chinese</button>
+      </nav>
     </header>
     <section class="map-panel" aria-label="Food map">
       <div id="map"></div>
       <p id="status" role="status" hidden></p>
     </section>
+    <nav class="region-panel" aria-labelledby="region-heading">
+      <h2 id="region-heading">See all places in...</h2>
+      <div id="region-places"></div>
+    </nav>
+    <aside class="map-info" data-filter="spots" aria-labelledby="filter-description">
+      <h2 id="filter-description">We like food a lot. Here are some of our favorite places.</h2>
+      <div id="filter-places"></div>
+    </aside>
   </main>
+  <dialog id="tasting-dialog" class="map-dialog" aria-labelledby="tasting-title">
+    <div class="dialog-scroll">
+      <form method="dialog">
+        <button class="tasting-close" aria-label="Close tasting article">×</button>
+      </form>
+      <article>
+        <h2 id="tasting-title"></h2>
+        <time id="tasting-date"></time>
+        <div id="tasting-content"></div>
+      </article>
+    </div>
+  </dialog>
+  <dialog id="place-list-dialog" class="map-dialog" aria-labelledby="place-list-title">
+    <div class="dialog-scroll">
+      <form method="dialog">
+        <button class="tasting-close" aria-label="Close place list">×</button>
+      </form>
+      <h2 id="place-list-title"></h2>
+      <article id="place-list-content"></article>
+    </div>
+  </dialog>
 </body>
 </html>

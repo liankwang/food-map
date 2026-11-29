@@ -1,22 +1,46 @@
 [
   {
+    "id": "somedays-bakery",
     "name": "Somedays Bakery",
     "photo": "./photos/croissant-tasting.jpg",
     "photoAlt": "Four labeled croissants from the bakery tasting",
-    "review": "Sample review: A shattery first bite, with flakes all over the plate.",
+    "popupByFilter": {
+      "croissants": {
+        "review": "A rich and textured croissant, a little too much for us."
+      }
+    },
     "latitude": 39.9497,
     "longitude": -75.1674,
     "visits": [
       { "date": "2026-10-24" },
       { "date": "2026-11-29", "food": "Croissant" }
     ],
-    "address": "1601 Walnut St, Philadelphia, PA"
+    "address": "1601 Walnut St, Philadelphia, PA",
+    "backupPhotos": [
+      "./photos/somedays-backup.jpg"
+    ]
   },
   {
+    "id": "mighty-bread-grab-and-go",
     "name": "Mighty Bread Grab & Go",
+    "ourSpot": true,
+    "popupByFilter": {
+      "spots": {
+        "review": "Our go-to bakery. We buy two loaves of bread from them almost every week, often also with a pastry. Lian's favorite is their semolina, Jasper's is the country.",
+        "photo": "./photos/mighty-bread.jpg",
+        "photoAlt": "Baguette and sliced bread"
+      },
+      "croissants": {
+        "rotatePhoto": "left",
+        "review": "A well-made croissant, but more in the sourdough bread direction than our preference.",
+        "photo": "./photos/mighty-bread-croissant.jpg",
+        "photoAlt": "Croissant on a plate beside a coffee"
+      }
+    },
     "visitCountLabel": "too many",
-    "photo": "./photos/croissant-tasting.jpg",
-    "photoAlt": "Four labeled croissants from the bakery tasting",
+    "photo": "./photos/mighty-bread.jpg",
+    "rotatePhoto": true,
+    "photoAlt": "Baguette and sliced bread",
     "review": "We go basically every week for bread and often get a croissant too.",
     "latitude": 39.9460365,
     "longitude": -75.1695483,
@@ -30,10 +54,15 @@
     "address": "1644 Pine St, Philadelphia, PA"
   },
   {
-    "name": "Mr Rabbit Coffee",
+    "id": "mr-rabbit-coffee",
+    "name": "Mr. Rabbit Coffee",
     "photo": "./photos/croissant-tasting.jpg",
     "photoAlt": "Four labeled croissants from the bakery tasting",
-    "review": "Sample review: A crisp little croissant to pull apart over coffee.",
+    "popupByFilter": {
+      "croissants": {
+        "review": "A just okay croissant, a little cardboardy."
+      }
+    },
     "latitude": 39.948862,
     "longitude": -75.179219,
     "visits": [
@@ -42,10 +71,19 @@
     "address": "2301 Spruce St, Philadelphia, PA"
   },
   {
+    "id": "la-maison-jaune",
     "name": "La Maison Jaune",
+    "ourSpot": true,
     "photo": "./photos/croissant-tasting.jpg",
     "photoAlt": "Four labeled croissants from the bakery tasting",
-    "review": "Sample review: Delicate layers, especially at the curled ends.",
+    "popupByFilter": {
+      "spots": {
+        "review": "Nice little French bakery. Our favorite croissant in the area."
+      },
+      "croissants": {
+        "review": "A relatively humble croissant, but our favorite in the Rittenhouse area."
+      }
+    },
     "latitude": 39.949197,
     "longitude": -75.177968,
     "visits": [
@@ -56,7 +94,14 @@
     "address": "244 S 22nd St, Philadelphia, PA"
   },
   {
+    "id": "1-900-ice-cream",
     "name": "1-900-ICE-CREAM",
+    "ourSpot": true,
+    "popupByFilter": {
+      "spots": {
+        "review": "Lian's favorite ice cream shop. The texture of their soft serve is always enjoyable, and their flavors are consistently done well. My favorites are the pistachio, cardamom, and salted caramel."
+      }
+    },
     "address": "229 S 20th St, Philadelphia, PA",
     "latitude": 39.949,
     "longitude": -75.1741,
@@ -64,6 +109,7 @@
       { "date": "2026-11-24", "food": "Ice cream etc." },
       { "date": "2026-11-08", "food": "Ice cream etc." },
       { "date": "2026-10-31", "food": "Ice cream etc." },
+      { "date": "2026-10-24", "food": "Ice cream etc." },
       { "date": "2026-08-03", "food": "Ice cream etc." },
       { "date": "2026-01-16", "food": "Ice cream etc." },
       { "date": "2025-11-21", "food": "Ice cream etc." },
@@ -72,65 +118,97 @@
       { "date": "2025-10-10", "food": "Ice cream etc." },
       { "date": "2025-10-04", "food": "Ice cream etc." },
       { "date": "2025-08-22", "food": "Ice cream etc." }
-    ]
+    ],
+    "photo": "./photos/1900-soft-serve.jpg",
+    "photoCrop": "soft-serve",
+    "photoAlt": "Swirled soft serve in a cup",
+    "photoPosition": "50% 43%"
   },
   {
+    "id": "pamina-gelato",
     "name": "Pamina Gelato",
     "address": "461 6th Ave, New York, NY",
     "latitude": 40.7355,
     "longitude": -73.9981,
     "visits": [
       { "date": "2026-11-13", "food": "Ice cream etc." }
-    ]
+    ],
+    "photo": "./photos/pamina-gelato.jpg",
+    "photoAlt": "A cup of Pamina gelato",
+    "hidden": true
   },
   {
+    "id": "high-point-cafe",
     "name": "High Point Cafe",
+    "ourSpot": true,
     "address": "7210 Cresheim Rd, Philadelphia, PA",
     "latitude": 40.059,
     "longitude": -75.195,
     "visits": [
       { "date": "2026-10-31" },
       { "date": "2026-11-14" }
-    ]
+    ],
+    "photo": "./photos/high-point-cafe.jpg",
+    "photoAlt": "Crepes and salad"
   },
   {
+    "id": "supermoon-bakehouse",
     "name": "Supermoon Bakehouse",
     "address": "120 Rivington St, New York, NY",
     "latitude": 40.7198,
     "longitude": -73.9878,
     "visits": [
       { "date": "2026-10-18", "food": "Croissant" }
-    ]
+    ],
+    "photo": "./photos/supermoon-croissant.jpg",
+    "photoAlt": "A croissant on a plate"
   },
   {
+    "id": "librae-bakery",
     "name": "Librae Bakery",
     "address": "35 Cooper Sq, New York, NY",
     "latitude": 40.728,
     "longitude": -73.991,
     "visits": [
       { "date": "2026-10-17", "food": "Croissant" }
-    ]
+    ],
+    "photo": "./photos/librae-croissant.jpg",
+    "photoAlt": "A croissant and Librae coffee"
   },
   {
+    "id": "liberty-bagels-midtown",
     "name": "Liberty Bagels Midtown",
     "address": "260 W 35th St, New York, NY",
     "latitude": 40.7525,
     "longitude": -73.9922,
     "visits": [
       { "date": "2026-10-16" }
-    ]
+    ],
+    "photo": "./photos/liberty-bagels.jpg",
+    "photoAlt": "Everything bagel in foil"
   },
   {
+    "id": "primohoagies",
     "name": "PrimoHoagies",
+    "ourSpot": true,
+    "popupByFilter": {
+      "spots": {
+        "review": "Our go-to weekend sandwich that has accompanied us to Wissahickon many times. We usually get one of the Italians, the Nellie, or the Abruzzi."
+      }
+    },
     "address": "2043 Chestnut St, Philadelphia, PA",
     "latitude": 39.9522,
     "longitude": -75.1749,
     "visits": [
       { "date": "2026-02-14" },
       { "date": "2025-11-15" }
-    ]
+    ],
+    "photo": "./photos/primo-hoagies.jpg",
+    "photoAlt": "Two hoagies held by the creek",
+    "photoPosition": "50% 96%"
   },
   {
+    "id": "backhaus",
     "name": "Backhaus",
     "address": "32 3rd Ave, San Mateo, CA",
     "latitude": 37.5631,
@@ -139,25 +217,97 @@
       { "date": "2024-07-13" },
       { "date": "2024-09-29" },
       { "date": "2026-01-03", "food": "Croissant" }
-    ]
+    ],
+    "photo": "./photos/backhaus.jpg",
+    "photoAlt": "A box of pastries from Backhaus"
   },
   {
+    "id": "mademoiselle-colette",
     "name": "Mademoiselle Colette",
     "address": "499 Lytton Ave, Palo Alto, CA",
     "latitude": 37.4491,
     "longitude": -122.1629,
     "visits": [
       { "date": "2025-12-27", "food": "Croissant" }
-    ]
+    ],
+    "photo": "./photos/mademoiselle-colette.jpg",
+    "photoAlt": "Pastries and coffee"
   },
   {
+    "id": "vibrant-coffee-roasters",
     "name": "Vibrant Coffee Roasters",
+    "popupByFilter": {
+      "croissants": {
+        "review": "They're definitely doing their own thing with a super, super sourdoughy croissant, but we can't say it's our favorite."
+      }
+    },
     "address": "222 W Rittenhouse Square, Philadelphia, PA",
     "latitude": 39.9492,
     "longitude": -75.1736,
     "visits": [
       { "date": "2026-04-05" },
       { "date": "2025-12-12", "food": "Croissant" }
+    ],
+    "photo": "./photos/vibrant-croissant.jpg",
+    "photoPosition": "50% 90%",
+    "photoAlt": "Chocolate pastry and coffee"
+  },
+  {
+    "id": "kfar",
+    "name": "K’Far",
+    "hidden": true,
+    "address": "110 S 19th St, Philadelphia, PA",
+    "latitude": 39.9511,
+    "longitude": -75.1718,
+    "photo": "./photos/kfar.jpg",
+    "photoAlt": "Assorted K’Far pastries",
+    "visits": [
+      { "date": "2026-08-15" },
+      { "date": "2025-09-06" }
     ]
+  },
+  {
+    "id": "vic-sushi-bar",
+    "name": "Vic Sushi Bar",
+    "review": "Pretty good sushi for the price.",
+    "ourSpot": true,
+    "photo": "./photos/vic-sushi.jpg",
+    "photoAlt": "Two trays of assorted sushi rolls from Vic Sushi Bar",
+    "photoCrop": "landscape",
+    "photoPosition": "50% 62.5%",
+    "address": "2035 Sansom St, Philadelphia, PA",
+    "latitude": 39.9514,
+    "longitude": -75.1748,
+    "visits": [
+      { "date": "2026-07-13" },
+      { "date": "2026-04-10" },
+      { "date": "2025-10-15" }
+    ]
+  },
+  {
+    "id": "canto-house",
+    "name": "Canto House",
+    "ourSpot": true,
+    "categories": ["Chinese"],
+    "address": "941 Race St, Philadelphia, PA",
+    "latitude": 39.9556,
+    "longitude": -75.1555,
+    "visits": []
+  },
+  {
+    "id": "neuhaus-chocolates",
+    "name": "Neuhaus Chocolates",
+    "popupByFilter": {
+      "spots": {
+        "review": "An occasional treat."
+      }
+    },
+    "address": "1616 Walnut St, Philadelphia, PA",
+    "latitude": 39.9498,
+    "longitude": -75.1682,
+    "ourSpot": true,
+    "photo": "./photos/neuhaus.jpg",
+    "photoAlt": "An open box of Neuhaus chocolates",
+    "visits": []
   }
 ]
