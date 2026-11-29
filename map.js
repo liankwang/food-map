@@ -1,6 +1,4 @@
-const nav = document.querySelector('#places');
 const status = document.querySelector('#status');
-const detail = document.querySelector('#detail');
 
 function showStatus(message) {
   status.textContent = message;
@@ -23,14 +21,23 @@ function text(tag, value, className = '') {
 function reviewCard(place) {
   const card = document.createElement('div');
   card.className = 'entry';
-  const visit = text('time', new Intl.DateTimeFormat('en-US', {
-    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
-  }).format(new Date(place.date + 'T00:00:00Z')));
-  visit.dateTime = place.date;
-  const metadata = document.createElement('footer');
-  metadata.append(text('span', place.food), visit);
-  card.append(text('h3', place.name), text('span', place.address, 'street'),
-    text('p', place.review), metadata);
+  const address = text('a', place.address, 'street');
+  address.href = 'https://www.google.com/maps/search/?api=1&query=' +
+    encodeURIComponent(place.name + ', ' + place.address);
+  address.target = '_blank';
+  address.rel = 'noopener';
+  card.append(text('h3', place.name), address);
+  if (place.photo) {
+    const photo = document.createElement('img');
+    photo.className = 'review-photo';
+    photo.alt = place.photoAlt || place.name;
+    photo.src = place.photo;
+    card.append(photo);
+  }
+  if (place.review) card.append(text('p', place.review));
+
+  const visitCount = place.visitCountLabel ?? place.visits?.length ?? (place.date ? 1 : 0);
+  card.append(text('p', `Times we’ve been: ${visitCount}`, 'visit-count'));
   return card;
 }
 
@@ -45,7 +52,7 @@ async function addStreetMap(map) {
     showStatus('Add your MapTiler browser key to ' + file + ' to load streets.');
     return;
   }
-  const layer = L.tileLayer('https://api.maptiler.com/maps/streets-v4/256/{z}/{x}/{y}.png?key=' + encodeURIComponent(key), {
+  const layer = L.tileLayer('https://api.maptiler.com/maps/dataviz-v4/256/{z}/{x}/{y}.png?key=' + encodeURIComponent(key), {
     attribution: '<a href="https://www.maptiler.com/copyright/">© MapTiler</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
     maxZoom: 20,
     crossOrigin: true
@@ -69,40 +76,27 @@ async function addStreetMap(map) {
 
 async function start() {
   const places = await readJSON('./places.json');
-  const map = window.L ? L.map('map') : null;
-  document.querySelector('#count').textContent = places.length;
+  if (!window.L) {
+    showStatus('The map could not load. Check your connection and reload.');
+    return;
+  }
+  const map = L.map('map');
   for (const place of places) {
-    const button = text('button', place.name);
-    button.append(text('span', place.address.split(',')[0], 'street'));
-    nav.append(button);
-    if (!map) {
-      button.onclick = () => {
-        detail.replaceChildren(reviewCard(place));
-        detail.hidden = false;
-      };
-      continue;
-    }
     const icon = L.divIcon({
       className: '', html: '<span class="pin" aria-hidden="true"></span>',
       iconSize: [28, 34], iconAnchor: [14, 33], popupAnchor: [0, -29]
     });
-    const marker = L.marker([place.latitude, place.longitude], {
+    L.marker([place.latitude, place.longitude], {
       icon, title: place.name, alt: place.name
-    }).addTo(map).bindPopup(reviewCard(place), { maxWidth: 260 });
-    button.setAttribute('aria-pressed', 'false');
-    marker.on('popupopen', () => button.setAttribute('aria-pressed', 'true'));
-    marker.on('popupclose', () => button.setAttribute('aria-pressed', 'false'));
-    button.onclick = () => marker.openPopup();
+    }).addTo(map).bindPopup(reviewCard(place), {
+      maxWidth: 300, maxHeight: Math.min(420, Math.floor(map.getSize().y * .55))
+    }).on('popupopen', ({ popup }) => {
+      const card = popup.getContent();
+      const photo = card.querySelector('img');
+      if (photo) photo.onload = () => popup.update();
+    });
   }
-  if (!map) {
-    showStatus('The map could not load. Select a place to read its review.');
-    return;
-  }
-  if (places.length) {
-    map.fitBounds(places.map(p => [p.latitude, p.longitude]), { padding: [40, 40], maxZoom: 16 });
-  } else {
-    map.setView([39.95, -75.17], 14);
-  }
+  map.setView([39.9495, -75.1719], 16);
   await addStreetMap(map);
 }
 

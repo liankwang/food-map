@@ -1,38 +1,163 @@
 [
   {
     "name": "Somedays Bakery",
+    "photo": "./photos/croissant-tasting.jpg",
+    "photoAlt": "Four labeled croissants from the bakery tasting",
     "review": "Sample review: A shattery first bite, with flakes all over the plate.",
     "latitude": 39.9497,
     "longitude": -75.1674,
-    "food": "Croissant",
-    "date": "2026-11-29",
+    "visits": [
+      { "date": "2026-10-24" },
+      { "date": "2026-11-29", "food": "Croissant" }
+    ],
     "address": "1601 Walnut St, Philadelphia, PA"
   },
   {
     "name": "Mighty Bread Grab & Go",
-    "review": "Sample review: A golden crust around a soft, buttery center.",
+    "visitCountLabel": "too many",
+    "photo": "./photos/croissant-tasting.jpg",
+    "photoAlt": "Four labeled croissants from the bakery tasting",
+    "review": "We go basically every week for bread and often get a croissant too.",
     "latitude": 39.9460365,
     "longitude": -75.1695483,
-    "food": "Croissant",
-    "date": "2026-11-29",
+    "visits": [
+      { "date": "2026-11-29", "food": "Croissant" },
+      { "date": "2026-05-10", "food": "Croissant" },
+      { "date": "2026-05-02", "food": "Croissant" },
+      { "date": "2025-11-16", "food": "Croissant" },
+      { "date": "2025-10-26", "food": "Croissant" }
+    ],
     "address": "1644 Pine St, Philadelphia, PA"
   },
   {
     "name": "Mr Rabbit Coffee",
+    "photo": "./photos/croissant-tasting.jpg",
+    "photoAlt": "Four labeled croissants from the bakery tasting",
     "review": "Sample review: A crisp little croissant to pull apart over coffee.",
     "latitude": 39.948862,
     "longitude": -75.179219,
-    "food": "Croissant",
-    "date": "2026-11-29",
+    "visits": [
+      { "date": "2026-11-29", "food": "Croissant" }
+    ],
     "address": "2301 Spruce St, Philadelphia, PA"
   },
   {
     "name": "La Maison Jaune",
+    "photo": "./photos/croissant-tasting.jpg",
+    "photoAlt": "Four labeled croissants from the bakery tasting",
     "review": "Sample review: Delicate layers, especially at the curled ends.",
     "latitude": 39.949197,
     "longitude": -75.177968,
-    "food": "Croissant",
-    "date": "2026-11-29",
+    "visits": [
+      { "date": "2026-11-29", "food": "Croissant" },
+      { "date": "2026-11-27" },
+      { "date": "2026-09-13" }
+    ],
     "address": "244 S 22nd St, Philadelphia, PA"
+  },
+  {
+    "name": "1-900-ICE-CREAM",
+    "address": "229 S 20th St, Philadelphia, PA",
+    "latitude": 39.949,
+    "longitude": -75.1741,
+    "visits": [
+      { "date": "2026-11-24", "food": "Ice cream etc." },
+      { "date": "2026-11-08", "food": "Ice cream etc." },
+      { "date": "2026-10-31", "food": "Ice cream etc." },
+      { "date": "2026-08-03", "food": "Ice cream etc." },
+      { "date": "2026-01-16", "food": "Ice cream etc." },
+      { "date": "2025-11-21", "food": "Ice cream etc." },
+      { "date": "2025-11-14", "food": "Ice cream etc." },
+      { "date": "2025-11-09", "food": "Ice cream etc." },
+      { "date": "2025-10-10", "food": "Ice cream etc." },
+      { "date": "2025-10-04", "food": "Ice cream etc." },
+      { "date": "2025-08-22", "food": "Ice cream etc." }
+    ]
+  },
+  {
+    "name": "Pamina Gelato",
+    "address": "461 6th Ave, New York, NY",
+    "latitude": 40.7355,
+    "longitude": -73.9981,
+    "visits": [
+      { "date": "2026-11-13", "food": "Ice cream etc." }
+    ]
+  },
+  {
+    "name": "High Point Cafe",
+    "address": "7210 Cresheim Rd, Philadelphia, PA",
+    "latitude": 40.059,
+    "longitude": -75.195,
+    "visits": [
+      { "date": "2026-10-31" },
+      { "date": "2026-11-14" }
+    ]
+  },
+  {
+    "name": "Supermoon Bakehouse",
+    "address": "120 Rivington St, New York, NY",
+    "latitude": 40.7198,
+    "longitude": -73.9878,
+    "visits": [
+      { "date": "2026-10-18", "food": "Croissant" }
+    ]
+  },
+  {
+    "name": "Librae Bakery",
+    "address": "35 Cooper Sq, New York, NY",
+    "latitude": 40.728,
+    "longitude": -73.991,
+    "visits": [
+      { "date": "2026-10-17", "food": "Croissant" }
+    ]
+  },
+  {
+    "name": "Liberty Bagels Midtown",
+    "address": "260 W 35th St, New York, NY",
+    "latitude": 40.7525,
+    "longitude": -73.9922,
+    "visits": [
+      { "date": "2026-10-16" }
+    ]
+  },
+  {
+    "name": "PrimoHoagies",
+    "address": "2043 Chestnut St, Philadelphia, PA",
+    "latitude": 39.9522,
+    "longitude": -75.1749,
+    "visits": [
+      { "date": "2026-02-14" },
+      { "date": "2025-11-15" }
+    ]
+  },
+  {
+    "name": "Backhaus",
+    "address": "32 3rd Ave, San Mateo, CA",
+    "latitude": 37.5631,
+    "longitude": -122.3252,
+    "visits": [
+      { "date": "2024-07-13" },
+      { "date": "2024-09-29" },
+      { "date": "2026-01-03", "food": "Croissant" }
+    ]
+  },
+  {
+    "name": "Mademoiselle Colette",
+    "address": "499 Lytton Ave, Palo Alto, CA",
+    "latitude": 37.4491,
+    "longitude": -122.1629,
+    "visits": [
+      { "date": "2025-12-27", "food": "Croissant" }
+    ]
+  },
+  {
+    "name": "Vibrant Coffee Roasters",
+    "address": "222 W Rittenhouse Square, Philadelphia, PA",
+    "latitude": 39.9492,
+    "longitude": -75.1736,
+    "visits": [
+      { "date": "2026-04-05" },
+      { "date": "2025-12-12", "food": "Croissant" }
+    ]
   }
 ]
