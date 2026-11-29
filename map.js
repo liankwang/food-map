@@ -22,9 +22,15 @@ function text(tag, value, className = '') {
 
 function reviewCard(place) {
   const card = document.createElement('div');
-  card.append(text('span', place.food, 'meta'), text('h3', place.name),
-    text('span', place.address, 'street'), text('p', place.review),
-    text('time', place.date, 'meta'));
+  card.className = 'entry';
+  const visit = text('time', new Intl.DateTimeFormat('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+  }).format(new Date(place.date + 'T00:00:00Z')));
+  visit.dateTime = place.date;
+  const metadata = document.createElement('footer');
+  metadata.append(text('span', place.food), visit);
+  card.append(text('h3', place.name), text('span', place.address, 'street'),
+    text('p', place.review), metadata);
   return card;
 }
 
@@ -65,7 +71,7 @@ async function start() {
   const places = await readJSON('./places.json');
   const map = window.L ? L.map('map') : null;
   document.querySelector('#count').textContent = places.length;
-  for (const [index, place] of places.entries()) {
+  for (const place of places) {
     const button = text('button', place.name);
     button.append(text('span', place.address.split(',')[0], 'street'));
     nav.append(button);
@@ -77,8 +83,8 @@ async function start() {
       continue;
     }
     const icon = L.divIcon({
-      className: '', html: '<span class="pin"><b>' + (index + 1) + '</b></span>',
-      iconSize: [32, 32], iconAnchor: [8, 32], popupAnchor: [7, -28]
+      className: '', html: '<span class="pin" aria-hidden="true"></span>',
+      iconSize: [28, 34], iconAnchor: [14, 33], popupAnchor: [0, -29]
     });
     const marker = L.marker([place.latitude, place.longitude], {
       icon, title: place.name, alt: place.name
