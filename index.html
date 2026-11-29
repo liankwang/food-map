@@ -28,12 +28,20 @@
       <p id="status" role="status" hidden></p>
     </section>
     <div class="map-panel-stack">
+      <button class="panel-toggle" type="button" aria-label="Explore map regions" aria-controls="region-panel" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>
+      </button>
+      <button class="panel-toggle" type="button" aria-label="About this map category" aria-controls="category-panel" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg>
+      </button>
       <div class="map-panel-scroll">
-        <aside class="map-info" data-filter="spots" aria-labelledby="filter-description">
+        <aside id="category-panel" class="map-info" data-filter="spots" aria-labelledby="filter-description">
+          <button class="panel-close" type="button" aria-label="Close category notes">×</button>
           <h2 id="filter-description">We like food a lot. Here are some of our favorite places.</h2>
           <div id="filter-places"></div>
         </aside>
-        <nav class="region-panel" aria-labelledby="region-heading">
+        <nav id="region-panel" class="region-panel" aria-labelledby="region-heading">
+          <button class="panel-close" type="button" aria-label="Close region navigation">×</button>
           <h2 id="region-heading">See all places in...</h2>
           <div id="region-places"></div>
         </nav>

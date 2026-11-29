@@ -13,6 +13,9 @@ Open http://localhost:8000. The map uses `config.local.json` on localhost and
 To share a category, select its tab and copy the URL. For example,
 `?category=croissants` opens Croissants directly.
 
+At narrow widths, the map and book buttons open the two corner panels. Use
+`?panels=scroll` to preview the alternate scrollable layout.
+
 ## Updating the map
 
 - **`places.json`** stores one record per pin. Give each place a stable, unique

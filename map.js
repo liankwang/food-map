@@ -72,6 +72,41 @@ function placeRegion({ place }) {
     place.address.endsWith(', NY') ? 'newYork' : 'philly';
 }
 
+function setUpPanelToggles(map, stack) {
+  if (!stack) return () => {};
+  if (new URL(location.href).searchParams.get('panels') === 'scroll') {
+    stack.dataset.layout = 'scroll';
+    return () => {};
+  }
+  const toggles = [...stack.querySelectorAll('.panel-toggle')];
+  const closeButtons = [...stack.querySelectorAll('.panel-close')];
+  function openPanel(id = '') {
+    stack.dataset.openPanel = id;
+    for (const button of toggles) {
+      button.setAttribute('aria-expanded', button.getAttribute('aria-controls') === id);
+    }
+  }
+  for (const button of toggles) {
+    button.addEventListener('click', () => {
+      const id = button.getAttribute('aria-controls');
+      openPanel(stack.dataset.openPanel === id ? '' : id);
+      if (stack.dataset.openPanel) document.getElementById(id)?.querySelector('.panel-close')?.focus();
+    });
+  }
+  const closePanels = () => openPanel();
+  map.on('click popupopen', closePanels);
+  function closeAndRestoreFocus() {
+    const trigger = toggles.find(button => button.getAttribute('aria-controls') === stack.dataset.openPanel);
+    closePanels();
+    trigger?.focus();
+  }
+  for (const button of closeButtons) button.addEventListener('click', closeAndRestoreFocus);
+  stack.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && stack.dataset.openPanel) closeAndRestoreFocus();
+  });
+  return closePanels;
+}
+
 function openPlaceList(map, category, filter, region, entries) {
   const dialog = document.querySelector('#place-list-dialog');
   const title = category === 'All' ? 'All places' : category;
@@ -111,6 +146,7 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
   const regionPanel = regionList.closest('.region-panel');
   const panelStack = panelBox.closest('.map-panel-stack');
   const panelScroll = panelStack?.querySelector('.map-panel-scroll');
+  const closePanels = setUpPanelToggles(map, panelStack);
   const title = document.querySelector('main > header');
   const pins = L.layerGroup().addTo(map);
 
@@ -134,8 +170,10 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
     const bounds = map.getContainer().getBoundingClientRect();
     const top = Math.ceil(title.getBoundingClientRect().bottom - bounds.top) + 24;
     const stackRect = panelStack?.getBoundingClientRect();
+    const visiblePanels = [panelBox, regionPanel].map(panel => panel.getBoundingClientRect())
+      .filter(rect => rect.height);
     const panelTop = stackRect?.height ? stackRect.top :
-      Math.min(bounds.bottom, panelBox.getBoundingClientRect().top, regionPanel.getBoundingClientRect().top);
+      Math.min(bounds.bottom, ...visiblePanels.map(rect => rect.top));
     const bottom = Math.ceil(bounds.bottom - panelTop) + 24;
     map.closePopup();
     map.fitBounds(places.map(({ marker }) => marker.getLatLng()), {
@@ -185,7 +223,10 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
       if (!target.length) continue;
       const button = text('button', label);
       button.type = 'button';
-      button.onclick = () => frameRegion(target);
+      button.onclick = () => {
+        closePanels();
+        frameRegion(target);
+      };
       const listButton = text('button', '(view list)', 'view-list');
       listButton.type = 'button';
       listButton.setAttribute('aria-label', `View list for ${label}`);
