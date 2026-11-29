@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jasper and Lian's Food Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="./map.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="title"><span>Jasper and Lian’s</span><h1>Food Map</h1></div>
+      <div class="locale">Philadelphia, PA</div>
+    </header>
+    <div class="layout">
+      <aside>
+        <h2>Places <span id="count"></span></h2>
+        <nav id="places" aria-label="Reviewed places"></nav>
+      </aside>
+      <section class="map-panel" aria-label="Food map">
+        <div id="map"></div>
+        <p id="status" role="status" hidden></p>
+        <article id="detail" hidden></article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

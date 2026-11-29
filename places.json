@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Somedays Bakery",
+    "review": "Sample review: A shattery first bite, with flakes all over the plate.",
+    "latitude": 39.9497,
+    "longitude": -75.1674,
+    "food": "Croissant",
+    "date": "2026-11-29",
+    "address": "1601 Walnut St, Philadelphia, PA"
+  },
+  {
+    "name": "Mighty Bread Grab & Go",
+    "review": "Sample review: A golden crust around a soft, buttery center.",
+    "latitude": 39.9460365,
+    "longitude": -75.1695483,
+    "food": "Croissant",
+    "date": "2026-11-29",
+    "address": "1644 Pine St, Philadelphia, PA"
+  },
+  {
+    "name": "Mr Rabbit Coffee",
+    "review": "Sample review: A crisp little croissant to pull apart over coffee.",
+    "latitude": 39.948862,
+    "longitude": -75.179219,
+    "food": "Croissant",
+    "date": "2026-11-29",
+    "address": "2301 Spruce St, Philadelphia, PA"
+  },
+  {
+    "name": "La Maison Jaune",
+    "review": "Sample review: Delicate layers, especially at the curled ends.",
+    "latitude": 39.949197,
+    "longitude": -75.177968,
+    "food": "Croissant",
+    "date": "2026-11-29",
+    "address": "244 S 22nd St, Philadelphia, PA"
+  }
+]
