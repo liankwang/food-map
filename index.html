@@ -27,14 +27,18 @@
       <div id="map"></div>
       <p id="status" role="status" hidden></p>
     </section>
-    <nav class="region-panel" aria-labelledby="region-heading">
-      <h2 id="region-heading">See all places in...</h2>
-      <div id="region-places"></div>
-    </nav>
-    <aside class="map-info" data-filter="spots" aria-labelledby="filter-description">
-      <h2 id="filter-description">We like food a lot. Here are some of our favorite places.</h2>
-      <div id="filter-places"></div>
-    </aside>
+    <div class="map-panel-stack">
+      <div class="map-panel-scroll">
+        <aside class="map-info" data-filter="spots" aria-labelledby="filter-description">
+          <h2 id="filter-description">We like food a lot. Here are some of our favorite places.</h2>
+          <div id="filter-places"></div>
+        </aside>
+        <nav class="region-panel" aria-labelledby="region-heading">
+          <h2 id="region-heading">See all places in...</h2>
+          <div id="region-places"></div>
+        </nav>
+      </div>
+    </div>
   </main>
   <dialog id="tasting-dialog" class="map-dialog" aria-labelledby="tasting-title">
     <div class="dialog-scroll">

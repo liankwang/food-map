@@ -33,7 +33,8 @@ function panPopupIntoView(map, popup, title, panels) {
 export function keepPopupClearOfOverlays(map) {
   let frame;
   const title = document.querySelector('main > header');
-  const panels = [...document.querySelectorAll('.region-panel, .map-info')];
+  const panels = ['.region-panel', '.map-info'].map(selector => document.querySelector(selector));
+  const panelStack = document.querySelector('.map-panel-stack');
   let activePopup;
   const observer = new ResizeObserver(schedule);
 
@@ -43,11 +44,13 @@ export function keepPopupClearOfOverlays(map) {
       if (!activePopup?.isOpen()) return;
       const bounds = map.getContainer().getBoundingClientRect();
       const titleRect = title.getBoundingClientRect();
-      const panelRects = panels.map(panel => panel.getBoundingClientRect());
+      const stackRect = panelStack?.getBoundingClientRect();
+      const panelRects = stackRect?.height ? [stackRect] : panels.map(panel => panel.getBoundingClientRect())
+        .filter(panel => panel.top < bounds.bottom && panel.bottom > bounds.top);
       const width = Math.max(1, Math.min(POPUP_WIDTH, Math.floor(bounds.width - 70)));
       const [leftPanel, rightPanel] = panelRects;
-      const bottom = rightPanel.left - leftPanel.right < width + 70
-        ? Math.min(leftPanel.top, rightPanel.top)
+      const bottom = leftPanel && (!rightPanel || rightPanel.left - leftPanel.right < width + 70)
+        ? Math.min(...panelRects.map(panel => panel.top))
         : bounds.bottom;
       const maxHeight = Math.max(40, Math.min(420, Math.floor(bounds.height * .55),
         Math.floor(bottom - titleRect.bottom - 88)));
@@ -66,6 +69,7 @@ export function keepPopupClearOfOverlays(map) {
     observer.disconnect();
     observer.observe(title);
     panels.forEach(panel => observer.observe(panel));
+    if (panelStack) observer.observe(panelStack);
     observer.observe(popup.getElement());
     schedule();
   });

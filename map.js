@@ -3,6 +3,7 @@ import { reviewCard } from './place-popup.js';
 import { tastingButton } from './tasting-article.js';
 import { keepPopupClearOfOverlays, POPUP_WIDTH } from './popup-layout.js';
 import { createPinIcons } from './pin-icons.js';
+import { updateScrollIndicator } from './scroll-indicator.js';
 
 const PHILADELPHIA_CENTER = [39.9495, -75.1719];
 const CITY_ZOOM = 16;
@@ -108,13 +109,33 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
   const panelBox = panel.closest('.map-info');
   const regionList = document.querySelector('#region-places');
   const regionPanel = regionList.closest('.region-panel');
+  const panelStack = panelBox.closest('.map-panel-stack');
+  const panelScroll = panelStack?.querySelector('.map-panel-scroll');
   const title = document.querySelector('main > header');
   const pins = L.layerGroup().addTo(map);
+
+  if (panelScroll) {
+    function updatePanelFade() {
+      const remaining = panelScroll.scrollHeight - panelScroll.clientHeight - panelScroll.scrollTop;
+      const fade = distance => `${Math.max(0, Math.min(12, distance))}px`;
+      panelScroll.style.setProperty('--fade-top', fade(panelScroll.scrollTop));
+      panelScroll.style.setProperty('--fade-bottom', fade(remaining));
+    }
+    panelScroll.addEventListener('scroll', updatePanelFade, { passive: true });
+    const panelObserver = new ResizeObserver(() => {
+      if (!panelScroll.clientHeight) return;
+      updatePanelFade();
+      updateScrollIndicator(panelScroll);
+    });
+    [panelScroll, panelBox, regionPanel].forEach(element => panelObserver.observe(element));
+  }
 
   function frameRegion(places) {
     const bounds = map.getContainer().getBoundingClientRect();
     const top = Math.ceil(title.getBoundingClientRect().bottom - bounds.top) + 24;
-    const panelTop = Math.min(panelBox.getBoundingClientRect().top, regionPanel.getBoundingClientRect().top);
+    const stackRect = panelStack?.getBoundingClientRect();
+    const panelTop = stackRect?.height ? stackRect.top :
+      Math.min(bounds.bottom, panelBox.getBoundingClientRect().top, regionPanel.getBoundingClientRect().top);
     const bottom = Math.ceil(bounds.bottom - panelTop) + 24;
     map.closePopup();
     map.fitBounds(places.map(({ marker }) => marker.getLatLng()), {
