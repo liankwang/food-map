@@ -309,5 +309,20 @@
     "photo": "./photos/neuhaus.jpg",
     "photoAlt": "An open box of Neuhaus chocolates",
     "visits": []
+  },
+  {
+    "id": "valley-green-inn",
+    "name": "Valley Green Inn",
+    "photo": "./photos/valley-green-inn.jpg",
+    "photoCrop": "landscape",
+    "photoPosition": "50% 85%",
+    "photoAlt": "Sandwiches and mixed green salads at Valley Green Inn",
+    "review": "A nice, cozy vibe with reasonable food.",
+    "address": "Valley Green Road at Wissahickon, Philadelphia, PA",
+    "latitude": 40.054169,
+    "longitude": -75.218235,
+    "visits": [
+      { "date": "2026-10-24" }
+    ]
   }
 ]

@@ -30,6 +30,26 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.
 #tasting-dialog p { margin: 0; }
 #tasting-dialog .tasting-intro { margin-top: 14px; }
 #tasting-dialog img { display: block; width: 100%; border-radius: 3px; }
+#photo-dialog {
+  width: min(1200px, calc(100% - 32px)); max-height: 90dvh;
+  border: 0; border-radius: 0; background: transparent;
+}
+#photo-dialog::backdrop { background: #000a; }
+#photo-dialog .dialog-scroll { max-height: 90dvh; padding: 40px 0 0; }
+.photo-close {
+  position: absolute; top: 0; right: 0; width: 36px; height: 36px;
+  padding: 0; border: 0; background: transparent; color: #fff;
+  font-size: 2rem; line-height: 1; text-shadow: 0 1px 4px #000; cursor: pointer;
+}
+.photo-close:focus-visible { outline-color: #fff; }
+.photo-viewer {
+  position: relative; height: calc(90dvh - 40px);
+}
+.photo-viewer .review-photo-frame {
+  position: absolute; top: 50%; left: 50%; margin: 0;
+  transform: translate(-50%, -50%); border-radius: 0; cursor: default;
+}
+.photo-viewer img { display: block; }
 .tasting-close {
   float: right; padding: 0 6px; border: 0; background: transparent;
   color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer;
@@ -120,14 +140,6 @@ h1 { margin: 0; font-size: clamp(1.1rem, 3vw, 2rem); font-weight: 600; letter-sp
 }
 #map { height: 100%; background: #e9ede3; }
 .leaflet-tile-pane { filter: saturate(.65) sepia(.12); }
-.pin {
-  position: absolute; top: 2px; left: 1px; width: 26px; height: 26px;
-  transform: rotate(-45deg); border-radius: 50% 50% 50% 3px;
-  background: var(--ink); border: 2px solid var(--paper); box-shadow: -1px 2px 5px #132c3045;
-}
-.pin::after {
-  content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--paper);
-}
 .category-pin {
   display: block; width: 100%; height: 100%;
   fill: var(--ink); stroke-linecap: round; stroke-linejoin: round;
@@ -154,7 +166,11 @@ h1 { margin: 0; font-size: clamp(1.1rem, 3vw, 2rem); font-weight: 600; letter-sp
 .entry .street { color: var(--secondary); text-decoration: none; text-underline-offset: 2px; }
 .entry .street:is(:hover, :focus-visible),
 .place-list-link:is(:hover, :focus-visible) { text-decoration: underline; }
-.review-photo-frame { position: relative; aspect-ratio: 3 / 2; margin-top: 14px; overflow: hidden; border-radius: 3px; }
+.review-photo-frame {
+  display: block; position: relative; width: 100%; aspect-ratio: 3 / 2;
+  margin-top: 14px; padding: 0; border: 0; background: transparent;
+  overflow: hidden; border-radius: 3px; cursor: pointer;
+}
 .review-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
 .review-photo-frame.landscape-crop { aspect-ratio: 4 / 3; }
 .portrait-photo .review-photo { object-fit: contain; object-position: center !important; }

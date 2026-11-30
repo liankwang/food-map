@@ -1,5 +1,6 @@
 import { text, reviewParagraph } from './dom.js';
 import { tastingButton } from './tasting-article.js';
+import { openPhoto } from './photo-dialog.js';
 
 export function reviewCard(place, filter, places, tastings) {
   const { photo, photoAlt, photoPosition, photoCrop, rotatePhoto, review } =
@@ -18,8 +19,16 @@ export function reviewCard(place, filter, places, tastings) {
     image.alt = photoAlt || place.name;
     image.src = photo;
     if (photoPosition) image.style.objectPosition = photoPosition;
-    const frame = document.createElement('div');
+    const frame = document.createElement('button');
+    frame.type = 'button';
     frame.className = 'review-photo-frame';
+    frame.setAttribute('aria-label', `Enlarge photo of ${place.name}`);
+    frame.setAttribute('aria-haspopup', 'dialog');
+    frame.setAttribute('aria-controls', 'photo-dialog');
+    frame.addEventListener('click', event => {
+      event.stopPropagation();
+      openPhoto(place, frame);
+    });
     if (photoCrop === 'soft-serve') frame.classList.add('soft-serve-crop');
     if (photoCrop === 'landscape') frame.classList.add('landscape-crop');
     frame.classList.toggle('rotate-photo', Boolean(rotatePhoto));
