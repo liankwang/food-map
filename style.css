@@ -47,9 +47,13 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.
 }
 .photo-viewer .review-photo-frame {
   position: absolute; top: 50%; left: 50%; margin: 0;
-  transform: translate(-50%, -50%); border-radius: 0; cursor: default;
+  transform: translate(-50%, -50%); border-radius: 0; pointer-events: none;
 }
-.photo-viewer img { display: block; }
+.photo-viewer .review-photo { pointer-events: auto; }
+.photo-viewer .portrait-photo:not(.soft-serve-crop) .review-photo {
+  position: absolute; top: 0; left: 50%; width: auto;
+  transform: translateX(-50%);
+}
 .tasting-close {
   float: right; padding: 0 6px; border: 0; background: transparent;
   color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer;
@@ -87,7 +91,7 @@ h1 { margin: 0; font-size: clamp(1.1rem, 3vw, 2rem); font-weight: 600; letter-sp
 .region-panel { left: 12px; right: auto; max-width: min(250px, calc(50% - 18px)); }
 :is(.map-info, .region-panel) h2 { margin: 0; font-size: inherit; font-weight: 700; }
 .map-info[data-filter="croissants"] { max-width: min(340px, calc(100% - 24px)); }
-.map-info:is([data-filter="spots"], [data-filter="croissants"]) h2 { font-weight: 400; }
+.map-info:is([data-filter="all"], [data-filter="spots"], [data-filter="croissants"]) h2 { font-weight: 400; }
 #filter-places:not(:empty), #region-places:not(:empty) { margin-top: 8px; }
 .map-info[data-filter="croissants"] #filter-places { margin-top: 4px; }
 #filter-places ul { margin: 4px 0; padding-left: 18px; }

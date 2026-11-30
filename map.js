@@ -1,5 +1,5 @@
 import { text, reviewParagraph, showMapDialog } from './dom.js';
-import { reviewCard } from './place-popup.js';
+import { placePresentation, reviewCard } from './place-popup.js';
 import { tastingButton } from './tasting-article.js';
 import { keepPopupClearOfOverlays, POPUP_WIDTH } from './popup-layout.js';
 import { createPinIcons } from './pin-icons.js';
@@ -54,7 +54,7 @@ async function addStreetMap(map) {
 }
 
 const filters = {
-  all: { description: 'See all the places we’ve been...', matches: () => true },
+  all: { description: "See all the places we've logged.", matches: () => true },
   spots: { description: 'We like food a lot. Here are some of our favorite places.', matches: place => place.ourSpot === true },
   croissants: { description: 'Lian is a big croissant fan. Jasper has recently been brought aboard the croissant ship.',
     matches: place => place.visits?.some(visit => visit.food === 'Croissant') },
@@ -117,7 +117,7 @@ function openPlaceList(map, category, filter, region, entries) {
     const sortedEntries = [...entries].sort((a, b) => a.place.name.localeCompare(b.place.name, 'en'));
     for (const { place, marker } of sortedEntries) {
       const section = document.createElement('section');
-      const { review } = { ...place, ...place.popupByFilter?.[filter] };
+      const { review } = placePresentation(place, filter);
       const heading = document.createElement('h3');
       const button = text('button', place.name, 'place-list-link');
       button.type = 'button';
@@ -138,7 +138,7 @@ function openPlaceList(map, category, filter, region, entries) {
 }
 
 function setUpFilters(map, entries, placesById, tastings, icons) {
-  const buttons = [...document.querySelectorAll('[data-filter]')];
+  const buttons = [...document.querySelectorAll('.filters button[data-filter]')];
   const description = document.querySelector('#filter-description');
   const panel = document.querySelector('#filter-places');
   const panelBox = panel.closest('.map-info');

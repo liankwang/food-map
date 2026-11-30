@@ -14,8 +14,8 @@ function fitPhoto() {
 }
 
 const observer = new ResizeObserver(fitPhoto);
-stage.addEventListener('click', event => {
-  if (event.target === stage) dialog.close();
+dialog.addEventListener('click', event => {
+  if (event.target === stage || event.target === stage.parentElement) dialog.close();
 });
 dialog.addEventListener('close', () => observer.disconnect());
 dialog.addEventListener('keydown', event => {

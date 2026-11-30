@@ -110,6 +110,7 @@
       { "date": "2026-11-08", "food": "Ice cream etc." },
       { "date": "2026-10-31", "food": "Ice cream etc." },
       { "date": "2026-10-24", "food": "Ice cream etc." },
+      { "date": "2026-09-12", "food": "Ice cream etc." },
       { "date": "2026-08-03", "food": "Ice cream etc." },
       { "date": "2026-01-16", "food": "Ice cream etc." },
       { "date": "2025-11-21", "food": "Ice cream etc." },
@@ -200,8 +201,20 @@
     "latitude": 39.9522,
     "longitude": -75.1749,
     "visits": [
+      { "date": "2026-09-13" },
+      { "date": "2026-09-05" },
+      { "date": "2026-08-31" },
+      { "date": "2026-08-01" },
+      { "date": "2026-07-14" },
+      { "date": "2026-05-09" },
+      { "date": "2026-04-11" },
+      { "date": "2026-04-04" },
+      { "date": "2026-02-28" },
       { "date": "2026-02-14" },
-      { "date": "2025-11-15" }
+      { "date": "2026-02-07" },
+      { "date": "2026-01-24" },
+      { "date": "2025-11-15" },
+      { "date": "2025-08-17" }
     ],
     "photo": "./photos/primo-hoagies.jpg",
     "photoAlt": "Two hoagies held by the creek",
@@ -308,7 +321,14 @@
     "ourSpot": true,
     "photo": "./photos/neuhaus.jpg",
     "photoAlt": "An open box of Neuhaus chocolates",
-    "visits": []
+    "visits": [
+      { "date": "2026-10-15" },
+      { "date": "2026-09-12" },
+      { "date": "2026-08-02" },
+      { "date": "2026-04-24" },
+      { "date": "2026-03-28" },
+      { "date": "2026-02-06" }
+    ]
   },
   {
     "id": "valley-green-inn",

@@ -1,3 +1,5 @@
+import { updateScrollIndicator } from './scroll-indicator.js';
+
 export function text(tag, value, className = '') {
   const node = document.createElement(tag);
   node.className = className;
@@ -12,8 +14,6 @@ export function reviewParagraph(review) {
   paragraph.append(text('em', label), review.slice(label.length));
   return paragraph;
 }
-import { updateScrollIndicator } from './scroll-indicator.js';
-
 export function showMapDialog(dialog) {
   dialog.showModal();
   const scroller = dialog.querySelector('.dialog-scroll');

@@ -2,9 +2,13 @@ import { text, reviewParagraph } from './dom.js';
 import { tastingButton } from './tasting-article.js';
 import { openPhoto } from './photo-dialog.js';
 
+export function placePresentation(place, filter) {
+  return { ...place, ...place.popupByFilter?.[filter] };
+}
+
 export function reviewCard(place, filter, places, tastings) {
   const { photo, photoAlt, photoPosition, photoCrop, rotatePhoto, review } =
-    { ...place, ...place.popupByFilter?.[filter] };
+    placePresentation(place, filter);
   const card = document.createElement('div');
   card.className = 'entry';
   const address = text('a', place.address, 'street');

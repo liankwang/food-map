@@ -1,5 +1,8 @@
 # Food Map
 
+Jasper and Lian's shared food map is a static Leaflet site hosted on GitHub Pages.
+See [AGENTS.md](AGENTS.md) for the collaboration workflow and editing conventions.
+
 Serve this folder over HTTP for local preview:
 
 ```sh
@@ -29,11 +32,16 @@ At narrow widths, the map and book buttons open the two corner panels. Use
   `entries`. Each entry has a `placeId` (which links the pin to the article) and
   its own `review`. Editing a pin's review in `places.json` leaves the article
   review intact.
-- **`photos/`** holds the images referenced by the data files.
+- **`photos/`** holds the map images, including backups referenced in the data.
+  **`photos/originals/`** holds retained camera originals that the site does not use.
 
 ## Code
 
-`map.js` initializes Leaflet, loads map tiles, and handles filters and the corner
-panel. `place-popup.js` and `tasting-article.js` render their respective views.
-`popup-layout.js` keeps map popups clear of overlays. `scroll-indicator.js`
-provides the scroll indicator shared by the two views.
+- `index.html` defines the page and dialogs. `style.css` controls the layout,
+  including the narrow-screen panel behavior.
+- `map.js` initializes Leaflet, loads tiles, sets category descriptions and filters,
+  and handles regional navigation and lists. `pin-icons.js` defines the marker icons.
+- `place-popup.js` handles category-specific place presentation and builds pin cards.
+  `photo-dialog.js` opens enlarged photos, and `tasting-article.js` renders tasting articles.
+- `popup-layout.js` keeps map popups clear of overlays. `dom.js` and
+  `scroll-indicator.js` provide shared rendering and scrolling behavior.
