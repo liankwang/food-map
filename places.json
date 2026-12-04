@@ -393,6 +393,8 @@
   {
     "id": "vernick-coffee-bar",
     "name": "Vernick Coffee Bar",
+    "photo": "./photos/vernick-croissant.jpg",
+    "photoAlt": "Vernick Coffee Bar croissant on a white plate",
     "address": "1800 Arch St, Philadelphia, PA",
     "latitude": 39.954978,
     "longitude": -75.170403,
