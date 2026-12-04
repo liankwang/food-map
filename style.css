@@ -29,6 +29,14 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.
 .tasting-rank { margin-inline-end: .2em; }
 #tasting-dialog p { margin: 0; }
 #tasting-dialog .tasting-intro { margin-top: 14px; }
+.tasting-follow-up-divider {
+  width: 40px;
+  margin: 18px auto;
+  border: 0;
+  border-top: 1px solid currentColor;
+  opacity: .22;
+}
+.map-dialog .tasting-follow-up-divider + h3 { margin-top: 0; }
 #tasting-dialog img { display: block; width: 100%; border-radius: 3px; }
 #photo-dialog {
   width: min(1200px, calc(100% - 32px)); max-height: 90dvh;

@@ -53,9 +53,10 @@ export function reviewCard(place, filter, places, tastings) {
   const visitCount = place.visitCountLabel ?? place.visits?.length ?? (place.date ? 1 : 0);
   if (visitCount) footer.append(text('p', `Times we’ve been: ${visitCount}`));
   for (const tasting of tastings) {
-    if (!tasting.entries.some(entry => entry.placeId === place.id)) continue;
+    const followUp = tasting.followUps?.find(entry => entry.placeId === place.id);
+    if (!followUp && !tasting.entries.some(entry => entry.placeId === place.id)) continue;
     const line = text('p', 'Part of ');
-    line.append(tastingButton(tasting, places));
+    line.append(tastingButton(tasting, places, followUp));
     footer.append(line);
   }
   if (footer.childElementCount) card.append(footer);

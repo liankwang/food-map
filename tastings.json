@@ -4,23 +4,30 @@
     "title": "Croissant Extravaganza Pt. 1",
     "photo": "./photos/croissant-tasting.jpg",
     "photoAlt": "Four labeled croissants from the bakery tasting",
-    "intro": "We decided to do a croissant extravaganza to compare a few of the croissants in our area. We've had all but the Mr. Rabbit Coffee croissant before. We agreed on our ranking right off-the-bat:",
+    "intro": "We decided to do a croissant extravaganza to compare a few of the croissants in our area. We've had all but the Mr. Rabbit Coffee croissant before. We agreed on our ranking right off-the-bat. Below are Lian's reviews.",
     "entries": [
       {
         "placeId": "la-maison-jaune",
-        "review": "Lian's review: A relatively humble croissant, but my favorite around Rittenhouse. The inside is nice and airy, and the crust almost blends in, in a positive way. Has a pleasant sweet taste and aftertaste."
+        "review": "A relatively humble croissant, but my favorite around Rittenhouse. The inside is nice and airy, and the crust almost blends in, in a positive way. Has a pleasant sweet taste and aftertaste."
       },
       {
         "placeId": "somedays-bakery",
-        "review": "Lian's review: A well-made and yummy croissant, but a little too much. The inside is too buttery and dense for me; the folds are visibly yellower and heavier. The aftertaste is somewhere between sweet and sour. The shell is decent, contributes a nice crunchy texture and some buttery flavor. If I'm being picky about the shell, I'd prefer slightly less flakiness and slightly less burnt flavor. Overall decent croissant, scores high mostly because I like a crust that carries its weight."
+        "review": "A well-made and yummy croissant, but a little too much. The inside is too buttery and dense for me; the folds are visibly yellower and heavier. The aftertaste is somewhere between sweet and sour. The shell is decent, contributes a nice crunchy texture and some buttery flavor. If I'm being picky about the shell, I'd prefer slightly less flakiness and slightly less burnt flavor. Overall decent croissant, scores high mostly because I like a crust that carries its weight."
       },
       {
         "placeId": "mighty-bread-grab-and-go",
-        "review": "Lian's review: A very Mighty Bread croissant. The inside is well made, nicely airy and buttery. It has a more complex bread flavor than most we've tried, which is nice, but that also means its aftertaste is in the sour category, which is not my personal preference for a croissant. The crust doesn't contribute much in either texture or taste; could be better. Overall, not my preferred style, but clearly well made."
+        "review": "A very Mighty Bread croissant. The inside is well made, nicely airy and buttery. It has a more complex bread flavor than most we've tried, which is nice, but that also means its aftertaste is in the sour category, which is not my personal preference for a croissant. The crust doesn't contribute much in either texture or taste; could be better. Overall, not my preferred style, but clearly well made."
       },
       {
         "placeId": "mr-rabbit-coffee",
-        "review": "Lian's review: Just okay croissant. My first impression was that the crust tasted kind of cardboardy. The inside was alright, and the aftertaste is in the sweet category. But the crust made it clearly the weakest link of the batch we tasted."
+        "review": "Just okay croissant. My first impression was that the crust tasted kind of cardboardy. The inside was alright, and the aftertaste is in the sweet category. But the crust made it clearly the weakest link of the batch we tasted."
+      }
+    ],
+    "followUps": [
+      {
+        "placeId": "vernick-coffee-bar",
+        "title": "A follow-up at Vernick Coffee Bar",
+        "review": "A croissant that has displaced La Maison Jaune as Lian's favorite croissant near us. No doubt the best croissant texturally. As I was pulling off my first piece, I thought \"this is what a croissant should feel like\". The inside is chewy and bouncy without being dense. The crust is a flaky type, yet is still clearly layered and has a nice break. The flavor is pretty distinct. It is certainly the most savory croissant of the bunch; I almost wonder if they used salted butter. The sweetness is subtle and develops gradually. There is a more complex bread flavor at the end, not at all like the sourdough flavor of Mighty Bread, but more savory. Overall, great texture, and I like the flavor, but may be subject to personal preference."
       }
     ]
   }

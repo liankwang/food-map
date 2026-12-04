@@ -6,7 +6,7 @@
     "photoAlt": "Four labeled croissants from the bakery tasting",
     "popupByFilter": {
       "croissants": {
-        "review": "A rich and textured croissant, a little too much for us."
+        "review": "A crunchy and super buttery croissant, yummy but a little too much for us."
       }
     },
     "latitude": 39.9497,
@@ -81,7 +81,7 @@
         "review": "Nice little French bakery. Our favorite croissant in the area."
       },
       "croissants": {
-        "review": "A relatively humble croissant, but our favorite in the Rittenhouse area."
+        "review": "A relatively humble and sweet croissant. Jasper's favorite in the area."
       }
     },
     "latitude": 39.949197,
@@ -251,7 +251,7 @@
     "name": "Vibrant Coffee Roasters",
     "popupByFilter": {
       "croissants": {
-        "review": "They're definitely doing their own thing with a super, super sourdoughy croissant, but we can't say it's our favorite."
+        "review": "A super, super sourdoughy croissant. It's definitely doing its own thing, but we can't say it's our favorite."
       }
     },
     "address": "222 W Rittenhouse Square, Philadelphia, PA",
@@ -343,6 +343,69 @@
     "longitude": -75.218235,
     "visits": [
       { "date": "2026-10-24" }
+    ]
+  },
+  {
+    "id": "mighty-bread-cafe",
+    "name": "Mighty Bread Company (Bakery & Café)",
+    "address": "1211 Gerritt St, Philadelphia, PA",
+    "latitude": 39.932095,
+    "longitude": -75.164432,
+    "visits": [
+      { "date": null, "food": "Croissant" },
+      { "date": null },
+      { "date": null }
+    ]
+  },
+  {
+    "id": "machine-shop",
+    "name": "Machine Shop",
+    "address": "1901 S 9th St, Philadelphia, PA",
+    "latitude": 39.925581,
+    "longitude": -75.160689,
+    "visits": [
+      { "date": null, "food": "Croissant" }
+    ]
+  },
+  {
+    "id": "cafe-lutecia",
+    "name": "Café Lutécia",
+    "address": "2301 Lombard St, Philadelphia, PA",
+    "latitude": 39.946491,
+    "longitude": -75.179570,
+    "visits": [
+      { "date": null, "food": "Croissant" },
+      { "date": null }
+    ]
+  },
+  {
+    "id": "bakeshop-on-20th",
+    "name": "The Bakeshop on 20th",
+    "address": "269 S 20th St, Philadelphia, PA",
+    "latitude": 39.948437,
+    "longitude": -75.174192,
+    "visits": [
+      { "date": null, "food": "Croissant" },
+      { "date": null },
+      { "date": null }
+    ]
+  },
+  {
+    "id": "vernick-coffee-bar",
+    "name": "Vernick Coffee Bar",
+    "address": "1800 Arch St, Philadelphia, PA",
+    "latitude": 39.954978,
+    "longitude": -75.170403,
+    "popupByFilter": {
+      "croissants": {
+        "review": "A wonderfully textured, well-developed croissant. Lian's favorite in the area."
+      }
+    },
+    "visits": [
+      {
+        "date": "2026-12-03",
+        "food": "Croissant"
+      }
     ]
   }
 ]
