@@ -2,8 +2,10 @@
   {
     "id": "somedays-bakery",
     "name": "Somedays Bakery",
-    "photo": "./photos/croissant-tasting.jpg",
-    "photoAlt": "Four labeled croissants from the bakery tasting",
+    "photo": "./photos/somedays-backup.jpg",
+    "photoAlt": "Two Somedays pastries in a box beside a coffee",
+    "photoCrop": "landscape",
+    "photoPosition": "50% 45%",
     "popupByFilter": {
       "croissants": {
         "review": "A crunchy and super buttery croissant, yummy but a little too much for us."
@@ -15,10 +17,7 @@
       { "date": "2026-10-24" },
       { "date": "2026-11-29", "food": "Croissant" }
     ],
-    "address": "1601 Walnut St, Philadelphia, PA",
-    "backupPhotos": [
-      "./photos/somedays-backup.jpg"
-    ]
+    "address": "1601 Walnut St, Philadelphia, PA"
   },
   {
     "id": "mighty-bread-grab-and-go",
@@ -74,8 +73,10 @@
     "id": "la-maison-jaune",
     "name": "La Maison Jaune",
     "ourSpot": true,
-    "photo": "./photos/croissant-tasting.jpg",
-    "photoAlt": "Four labeled croissants from the bakery tasting",
+    "photo": "./photos/la-maison-jaune-croissant.jpg",
+    "photoAlt": "La Maison Jaune croissant on a white plate next to a latte",
+    "photoCrop": "landscape",
+    "photoPosition": "50% 14%",
     "popupByFilter": {
       "spots": {
         "review": "Nice little French bakery. Our favorite croissant in the area."
@@ -370,6 +371,10 @@
   {
     "id": "cafe-lutecia",
     "name": "Café Lutécia",
+    "photo": "./photos/cafe-lutecia-croissant.jpg",
+    "photoAlt": "A croissant, scrambled eggs, and coffee at an outdoor table",
+    "photoCrop": "landscape",
+    "photoPosition": "50% 85%",
     "address": "2301 Lombard St, Philadelphia, PA",
     "latitude": 39.946491,
     "longitude": -75.179570,
@@ -406,6 +411,42 @@
     "visits": [
       {
         "date": "2026-12-03",
+        "food": "Croissant"
+      }
+    ]
+  },
+  {
+    "id": "jaime-french-bakery",
+    "name": "J’aime French Bakery",
+    "address": "212 S 12th St, Philadelphia, PA",
+    "latitude": 39.948077,
+    "longitude": -75.160803,
+    "popupByFilter": {
+      "croissants": {
+        "review": "The most traditional, pleasantly neutral, all around balanced croissant we’ve tried. Jasper’s new favorite."
+      }
+    },
+    "visits": [
+      {
+        "date": "2026-12-05",
+        "food": "Croissant"
+      }
+    ]
+  },
+  {
+    "id": "the-bread-room",
+    "name": "The Bread Room",
+    "address": "834 Chestnut St, Philadelphia, PA",
+    "latitude": 39.949372,
+    "longitude": -75.155154,
+    "popupByFilter": {
+      "croissants": {
+        "review": "A technically alright, but uninspiring croissant. Dense, dry, and stiff."
+      }
+    },
+    "visits": [
+      {
+        "date": "2026-12-05",
         "food": "Croissant"
       }
     ]
