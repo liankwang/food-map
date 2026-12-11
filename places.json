@@ -14,8 +14,13 @@
     "latitude": 39.9497,
     "longitude": -75.1674,
     "visits": [
-      { "date": "2026-10-24" },
-      { "date": "2026-11-29", "food": "Croissant" }
+      {
+        "date": "2026-10-24"
+      },
+      {
+        "date": "2026-11-29",
+        "food": "Croissant"
+      }
     ],
     "address": "1601 Walnut St, Philadelphia, PA"
   },
@@ -44,11 +49,26 @@
     "latitude": 39.9460365,
     "longitude": -75.1695483,
     "visits": [
-      { "date": "2026-11-29", "food": "Croissant" },
-      { "date": "2026-05-10", "food": "Croissant" },
-      { "date": "2026-05-02", "food": "Croissant" },
-      { "date": "2025-11-16", "food": "Croissant" },
-      { "date": "2025-10-26", "food": "Croissant" }
+      {
+        "date": "2026-11-29",
+        "food": "Croissant"
+      },
+      {
+        "date": "2026-05-10",
+        "food": "Croissant"
+      },
+      {
+        "date": "2026-05-02",
+        "food": "Croissant"
+      },
+      {
+        "date": "2025-11-16",
+        "food": "Croissant"
+      },
+      {
+        "date": "2025-10-26",
+        "food": "Croissant"
+      }
     ],
     "address": "1644 Pine St, Philadelphia, PA"
   },
@@ -65,7 +85,10 @@
     "latitude": 39.948862,
     "longitude": -75.179219,
     "visits": [
-      { "date": "2026-11-29", "food": "Croissant" }
+      {
+        "date": "2026-11-29",
+        "food": "Croissant"
+      }
     ],
     "address": "2301 Spruce St, Philadelphia, PA"
   },
@@ -88,9 +111,16 @@
     "latitude": 39.949197,
     "longitude": -75.177968,
     "visits": [
-      { "date": "2026-11-29", "food": "Croissant" },
-      { "date": "2026-11-27" },
-      { "date": "2026-09-13" }
+      {
+        "date": "2026-11-29",
+        "food": "Croissant"
+      },
+      {
+        "date": "2026-11-27"
+      },
+      {
+        "date": "2026-09-13"
+      }
     ],
     "address": "244 S 22nd St, Philadelphia, PA"
   },
@@ -107,19 +137,58 @@
     "latitude": 39.949,
     "longitude": -75.1741,
     "visits": [
-      { "date": "2026-11-24", "food": "Ice cream etc." },
-      { "date": "2026-11-08", "food": "Ice cream etc." },
-      { "date": "2026-10-31", "food": "Ice cream etc." },
-      { "date": "2026-10-24", "food": "Ice cream etc." },
-      { "date": "2026-09-12", "food": "Ice cream etc." },
-      { "date": "2026-08-03", "food": "Ice cream etc." },
-      { "date": "2026-01-16", "food": "Ice cream etc." },
-      { "date": "2025-11-21", "food": "Ice cream etc." },
-      { "date": "2025-11-14", "food": "Ice cream etc." },
-      { "date": "2025-11-09", "food": "Ice cream etc." },
-      { "date": "2025-10-10", "food": "Ice cream etc." },
-      { "date": "2025-10-04", "food": "Ice cream etc." },
-      { "date": "2025-08-22", "food": "Ice cream etc." }
+      {
+        "date": "2026-11-24",
+        "food": "Ice cream etc."
+      },
+      {
+        "date": "2026-11-08",
+        "food": "Ice cream etc."
+      },
+      {
+        "date": "2026-10-31",
+        "food": "Ice cream etc."
+      },
+      {
+        "date": "2026-10-24",
+        "food": "Ice cream etc."
+      },
+      {
+        "date": "2026-09-12",
+        "food": "Ice cream etc."
+      },
+      {
+        "date": "2026-08-03",
+        "food": "Ice cream etc."
+      },
+      {
+        "date": "2026-01-16",
+        "food": "Ice cream etc."
+      },
+      {
+        "date": "2025-11-21",
+        "food": "Ice cream etc."
+      },
+      {
+        "date": "2025-11-14",
+        "food": "Ice cream etc."
+      },
+      {
+        "date": "2025-11-09",
+        "food": "Ice cream etc."
+      },
+      {
+        "date": "2025-10-10",
+        "food": "Ice cream etc."
+      },
+      {
+        "date": "2025-10-04",
+        "food": "Ice cream etc."
+      },
+      {
+        "date": "2025-08-22",
+        "food": "Ice cream etc."
+      }
     ],
     "photo": "./photos/1900-soft-serve.jpg",
     "photoCrop": "soft-serve",
@@ -133,7 +202,10 @@
     "latitude": 40.7355,
     "longitude": -73.9981,
     "visits": [
-      { "date": "2026-11-13", "food": "Ice cream etc." }
+      {
+        "date": "2026-11-13",
+        "food": "Ice cream etc."
+      }
     ],
     "photo": "./photos/pamina-gelato.jpg",
     "photoAlt": "A cup of Pamina gelato",
@@ -147,8 +219,12 @@
     "latitude": 40.059,
     "longitude": -75.195,
     "visits": [
-      { "date": "2026-10-31" },
-      { "date": "2026-11-14" }
+      {
+        "date": "2026-10-31"
+      },
+      {
+        "date": "2026-11-14"
+      }
     ],
     "photo": "./photos/high-point-cafe.jpg",
     "photoAlt": "Crepes and salad"
@@ -160,7 +236,10 @@
     "latitude": 40.7198,
     "longitude": -73.9878,
     "visits": [
-      { "date": "2026-10-18", "food": "Croissant" }
+      {
+        "date": "2026-10-18",
+        "food": "Croissant"
+      }
     ],
     "photo": "./photos/supermoon-croissant.jpg",
     "photoAlt": "A croissant on a plate"
@@ -172,7 +251,10 @@
     "latitude": 40.728,
     "longitude": -73.991,
     "visits": [
-      { "date": "2026-10-17", "food": "Croissant" }
+      {
+        "date": "2026-10-17",
+        "food": "Croissant"
+      }
     ],
     "photo": "./photos/librae-croissant.jpg",
     "photoAlt": "A croissant and Librae coffee"
@@ -184,7 +266,9 @@
     "latitude": 40.7525,
     "longitude": -73.9922,
     "visits": [
-      { "date": "2026-10-16" }
+      {
+        "date": "2026-10-16"
+      }
     ],
     "photo": "./photos/liberty-bagels.jpg",
     "photoAlt": "Everything bagel in foil"
@@ -202,20 +286,48 @@
     "latitude": 39.9522,
     "longitude": -75.1749,
     "visits": [
-      { "date": "2026-09-13" },
-      { "date": "2026-09-05" },
-      { "date": "2026-08-31" },
-      { "date": "2026-08-01" },
-      { "date": "2026-07-14" },
-      { "date": "2026-05-09" },
-      { "date": "2026-04-11" },
-      { "date": "2026-04-04" },
-      { "date": "2026-02-28" },
-      { "date": "2026-02-14" },
-      { "date": "2026-02-07" },
-      { "date": "2026-01-24" },
-      { "date": "2025-11-15" },
-      { "date": "2025-08-17" }
+      {
+        "date": "2026-09-13"
+      },
+      {
+        "date": "2026-09-05"
+      },
+      {
+        "date": "2026-08-31"
+      },
+      {
+        "date": "2026-08-01"
+      },
+      {
+        "date": "2026-07-14"
+      },
+      {
+        "date": "2026-05-09"
+      },
+      {
+        "date": "2026-04-11"
+      },
+      {
+        "date": "2026-04-04"
+      },
+      {
+        "date": "2026-02-28"
+      },
+      {
+        "date": "2026-02-14"
+      },
+      {
+        "date": "2026-02-07"
+      },
+      {
+        "date": "2026-01-24"
+      },
+      {
+        "date": "2025-11-15"
+      },
+      {
+        "date": "2025-08-17"
+      }
     ],
     "photo": "./photos/primo-hoagies.jpg",
     "photoAlt": "Two hoagies held by the creek",
@@ -228,9 +340,16 @@
     "latitude": 37.5631,
     "longitude": -122.3252,
     "visits": [
-      { "date": "2024-07-13" },
-      { "date": "2024-09-29" },
-      { "date": "2026-01-03", "food": "Croissant" }
+      {
+        "date": "2024-07-13"
+      },
+      {
+        "date": "2024-09-29"
+      },
+      {
+        "date": "2026-01-03",
+        "food": "Croissant"
+      }
     ],
     "photo": "./photos/backhaus.jpg",
     "photoAlt": "A box of pastries from Backhaus"
@@ -242,7 +361,10 @@
     "latitude": 37.4491,
     "longitude": -122.1629,
     "visits": [
-      { "date": "2025-12-27", "food": "Croissant" }
+      {
+        "date": "2025-12-27",
+        "food": "Croissant"
+      }
     ],
     "photo": "./photos/mademoiselle-colette.jpg",
     "photoAlt": "Pastries and coffee"
@@ -259,8 +381,13 @@
     "latitude": 39.9492,
     "longitude": -75.1736,
     "visits": [
-      { "date": "2026-04-05" },
-      { "date": "2025-12-12", "food": "Croissant" }
+      {
+        "date": "2026-04-05"
+      },
+      {
+        "date": "2025-12-12",
+        "food": "Croissant"
+      }
     ],
     "photo": "./photos/vibrant-croissant.jpg",
     "photoPosition": "50% 90%",
@@ -276,8 +403,12 @@
     "photo": "./photos/kfar.jpg",
     "photoAlt": "Assorted K’Far pastries",
     "visits": [
-      { "date": "2026-08-15" },
-      { "date": "2025-09-06" }
+      {
+        "date": "2026-08-15"
+      },
+      {
+        "date": "2025-09-06"
+      }
     ]
   },
   {
@@ -293,16 +424,24 @@
     "latitude": 39.9514,
     "longitude": -75.1748,
     "visits": [
-      { "date": "2026-07-13" },
-      { "date": "2026-04-10" },
-      { "date": "2025-10-15" }
+      {
+        "date": "2026-07-13"
+      },
+      {
+        "date": "2026-04-10"
+      },
+      {
+        "date": "2025-10-15"
+      }
     ]
   },
   {
     "id": "canto-house",
     "name": "Canto House",
     "ourSpot": true,
-    "categories": ["Chinese"],
+    "categories": [
+      "Chinese"
+    ],
     "address": "941 Race St, Philadelphia, PA",
     "latitude": 39.9556,
     "longitude": -75.1555,
@@ -323,12 +462,24 @@
     "photo": "./photos/neuhaus.jpg",
     "photoAlt": "An open box of Neuhaus chocolates",
     "visits": [
-      { "date": "2026-10-15" },
-      { "date": "2026-09-12" },
-      { "date": "2026-08-02" },
-      { "date": "2026-04-24" },
-      { "date": "2026-03-28" },
-      { "date": "2026-02-06" }
+      {
+        "date": "2026-10-15"
+      },
+      {
+        "date": "2026-09-12"
+      },
+      {
+        "date": "2026-08-02"
+      },
+      {
+        "date": "2026-04-24"
+      },
+      {
+        "date": "2026-03-28"
+      },
+      {
+        "date": "2026-02-06"
+      }
     ]
   },
   {
@@ -343,7 +494,9 @@
     "latitude": 40.054169,
     "longitude": -75.218235,
     "visits": [
-      { "date": "2026-10-24" }
+      {
+        "date": "2026-10-24"
+      }
     ]
   },
   {
@@ -353,9 +506,16 @@
     "latitude": 39.932095,
     "longitude": -75.164432,
     "visits": [
-      { "date": null, "food": "Croissant" },
-      { "date": null },
-      { "date": null }
+      {
+        "date": null,
+        "food": "Croissant"
+      },
+      {
+        "date": null
+      },
+      {
+        "date": null
+      }
     ]
   },
   {
@@ -365,7 +525,10 @@
     "latitude": 39.925581,
     "longitude": -75.160689,
     "visits": [
-      { "date": null, "food": "Croissant" }
+      {
+        "date": null,
+        "food": "Croissant"
+      }
     ]
   },
   {
@@ -377,10 +540,15 @@
     "photoPosition": "50% 85%",
     "address": "2301 Lombard St, Philadelphia, PA",
     "latitude": 39.946491,
-    "longitude": -75.179570,
+    "longitude": -75.17957,
     "visits": [
-      { "date": null, "food": "Croissant" },
-      { "date": null }
+      {
+        "date": null,
+        "food": "Croissant"
+      },
+      {
+        "date": null
+      }
     ]
   },
   {
@@ -390,9 +558,16 @@
     "latitude": 39.948437,
     "longitude": -75.174192,
     "visits": [
-      { "date": null, "food": "Croissant" },
-      { "date": null },
-      { "date": null }
+      {
+        "date": null,
+        "food": "Croissant"
+      },
+      {
+        "date": null
+      },
+      {
+        "date": null
+      }
     ]
   },
   {
@@ -448,6 +623,730 @@
       {
         "date": "2026-12-05",
         "food": "Croissant"
+      }
+    ]
+  },
+  {
+    "id": "jiangs-kitchen",
+    "name": "Jiang’s Kitchen",
+    "address": "65 St. Marks Place, New York, NY",
+    "latitude": 40.7280825,
+    "longitude": -73.9861384,
+    "photo": "./photos/jiangs-kitchen-spread.webp",
+    "photoAlt": "Two dishes on a red table",
+    "visits": [
+      {
+        "date": null
+      },
+      {
+        "date": null
+      }
+    ],
+    "categories": [
+      "Chinese"
+    ],
+    "additionalPhotos": [
+      {
+        "photo": "./photos/jiangs-kitchen-noodles-and-flatbread.webp",
+        "photoAlt": "Noodles and a flatbread topped with meat and vegetables"
+      }
+    ]
+  },
+  {
+    "id": "mawn",
+    "name": "Mawn",
+    "address": "764 S 9th St, Philadelphia, PA",
+    "latitude": 39.939977,
+    "longitude": -75.157872,
+    "photo": "./photos/mawn-spread.webp",
+    "photoAlt": "Noodle soups and a salad",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "hidden": true,
+    "additionalPhotos": [
+      {
+        "photo": "./photos/mawn-whole-fish.webp",
+        "photoAlt": "Whole fish with herbs and lime"
+      },
+      {
+        "photo": "./photos/mawn-dessert.webp",
+        "photoAlt": "Whipped dessert topped with lime zest"
+      }
+    ]
+  },
+  {
+    "id": "the-dandelion",
+    "name": "The Dandelion",
+    "address": "124 S 18th St, Philadelphia, PA",
+    "latitude": 39.951006,
+    "longitude": -75.170703,
+    "photo": "./photos/the-dandelion-mussels-and-fries.webp",
+    "photoAlt": "Mussels with a bucket of fries",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "hidden": true
+  },
+  {
+    "id": "vernick-food-and-drink",
+    "name": "Vernick Food & Drink",
+    "address": "2031 Walnut St, Philadelphia, PA",
+    "latitude": 39.950903,
+    "longitude": -75.174852,
+    "photo": "./photos/vernick-food-and-drink-starter.webp",
+    "photoAlt": "Sliced fish in a red sauce",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "hidden": true,
+    "additionalPhotos": [
+      {
+        "photo": "./photos/vernick-food-and-drink-mains.webp",
+        "photoAlt": "Two plated main courses"
+      }
+    ]
+  },
+  {
+    "id": "pizzeria-vetri-art-museum",
+    "name": "Pizzeria Vetri (Art Museum)",
+    "address": "1939 Callowhill St, Philadelphia, PA",
+    "latitude": 39.960948,
+    "longitude": -75.170646,
+    "photo": "./photos/pizzeria-vetri-art-museum-pizzas.webp",
+    "photoAlt": "Two pizzas on a tiered stand",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "hidden": true
+  },
+  {
+    "id": "lumlum",
+    "name": "LumLum",
+    "address": "404 W 49th St, New York, NY",
+    "latitude": 40.76297,
+    "longitude": -73.98989,
+    "photo": "./photos/lumlum-whole-fish.webp",
+    "photoAlt": "Whole fish with lime, chiles, and herbs",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "additionalPhotos": [
+      {
+        "photo": "./photos/lumlum-fried-egg.webp",
+        "photoAlt": "Stir-fry topped with a fried egg"
+      }
+    ]
+  },
+  {
+    "id": "treetops",
+    "name": "TreeTops Restaurant",
+    "address": "187 Evergreen Lane, Acme, PA",
+    "latitude": 40.164959,
+    "longitude": -79.415948,
+    "photo": "./photos/treetops-dining-pod.webp",
+    "photoAlt": "Table set for two in a wooded dining pod",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "hidden": true,
+    "region": "westernPennsylvania",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/treetops-bread-and-bites.webp",
+        "photoAlt": "Bread rolls and small bites"
+      },
+      {
+        "photo": "./photos/treetops-lettuce-wraps.webp",
+        "photoAlt": "Lettuce wraps with lemon wedges"
+      },
+      {
+        "photo": "./photos/treetops-salad.webp",
+        "photoAlt": "Plated salads with golden beets"
+      },
+      {
+        "photo": "./photos/treetops-dessert.webp",
+        "photoAlt": "Crème brûlée topped with berries"
+      }
+    ]
+  },
+  {
+    "id": "rintaro",
+    "name": "Rintaro",
+    "address": "82 14th St, San Francisco, CA",
+    "latitude": 37.768822,
+    "longitude": -122.415124,
+    "photo": "./photos/rintaro-sashimi.webp",
+    "photoAlt": "Sashimi with lemon and wasabi",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/rintaro-grilled-fish.webp",
+        "photoAlt": "Glazed grilled fish on a blue and white plate"
+      },
+      {
+        "photo": "./photos/rintaro-yakitori.webp",
+        "photoAlt": "Four grilled skewers with lemon and spice"
+      },
+      {
+        "photo": "./photos/rintaro-fish-and-skewers.webp",
+        "photoAlt": "Small fish with vegetables beside two grilled skewers"
+      },
+      {
+        "photo": "./photos/rintaro-udon-and-rice.webp",
+        "photoAlt": "Udon with a soft egg beside a rice bowl"
+      }
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "lian-xiang-lou",
+    "name": "莲香楼（上下九）",
+    "address": "广州市荔湾区第十甫路67号",
+    "latitude": 23.1161,
+    "longitude": 113.238,
+    "region": "guangzhou",
+    "categories": [
+      "Chinese"
+    ],
+    "photo": "./photos/lian-xiang-lou-dim-sum.webp",
+    "photoAlt": "Dumplings and steamed buns in bamboo baskets",
+    "visits": [
+      {
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "su-bang-yuan",
+    "name": "苏帮袁",
+    "address": "北京市海淀区复兴路69号3号楼万达广场6层6013-6015号",
+    "latitude": 39.912,
+    "longitude": 116.2715,
+    "region": "beijing",
+    "categories": [
+      "Chinese"
+    ],
+    "photo": "./photos/su-bang-yuan-dinner.webp",
+    "photoAlt": "Whole fish, tofu, greens, and soup",
+    "visits": [
+      {
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "monteverde",
+    "name": "Monteverde",
+    "address": "1020 W Madison St, Chicago, IL",
+    "latitude": 41.881958,
+    "longitude": -87.653023,
+    "photo": "./photos/monteverde-prosciutto.webp",
+    "photoAlt": "Prosciutto, greens, cheese, and rosemary-topped breads",
+    "hidden": true,
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "region": "chicago",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/monteverde-pasta-and-braised-meat.webp",
+        "photoAlt": "Pasta and braised meat on a large platter"
+      }
+    ]
+  },
+  {
+    "id": "camper",
+    "name": "Camper",
+    "address": "898 Santa Cruz Ave, Menlo Park, CA",
+    "latitude": 37.450009,
+    "longitude": -122.186116,
+    "photo": "./photos/camper-bread.webp",
+    "photoAlt": "Sliced bread and a golden roll with spreads",
+    "visits": [
+      {
+        "date": null
+      },
+      {
+        "date": null
+      },
+      {
+        "date": null
+      }
+    ],
+    "additionalPhotos": [
+      {
+        "photo": "./photos/camper-pasta.webp",
+        "photoAlt": "Two plates of pasta"
+      },
+      {
+        "photo": "./photos/camper-vegetables.webp",
+        "photoAlt": "Roasted vegetables with leafy greens and orange sauce"
+      }
+    ]
+  },
+  {
+    "id": "nari",
+    "name": "Nari",
+    "address": "1625 Post St, San Francisco, CA",
+    "latitude": 37.7854,
+    "longitude": -122.42849,
+    "photo": "./photos/nari-dinner.webp",
+    "photoAlt": "Curries, rice, and vegetables on a wooden table",
+    "visits": [
+      {
+        "date": null
+      },
+      {
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "flour-and-water",
+    "name": "Flour + Water",
+    "address": "2401 Harrison St, San Francisco, CA",
+    "latitude": 37.758927,
+    "longitude": -122.41238,
+    "photo": "./photos/flour-and-water-starter.webp",
+    "photoAlt": "A plated starter beside bread and butter",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "additionalPhotos": [
+      {
+        "photo": "./photos/flour-and-water-pizza.webp",
+        "photoAlt": "Pizza topped with small fish, greens, and lemon"
+      },
+      {
+        "photo": "./photos/flour-and-water-filled-pasta.webp",
+        "photoAlt": "Rows of filled pasta topped with grated cheese"
+      },
+      {
+        "photo": "./photos/flour-and-water-pasta-and-greens.webp",
+        "photoAlt": "Pasta with greens and grated cheese"
+      },
+      {
+        "photo": "./photos/flour-and-water-short-pasta.webp",
+        "photoAlt": "Short ridged pasta topped with grated cheese"
+      }
+    ]
+  },
+  {
+    "id": "the-progress",
+    "name": "The Progress",
+    "address": "1525 Fillmore St, San Francisco, CA",
+    "latitude": 37.783656,
+    "longitude": -122.432939,
+    "photo": "./photos/the-progress-lime-zest.webp",
+    "photoAlt": "A white foam topped with lime zest",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "additionalPhotos": [
+      {
+        "photo": "./photos/the-progress-dumplings.webp",
+        "photoAlt": "Dumplings in red sauce with cucumber and dill"
+      },
+      {
+        "photo": "./photos/the-progress-whole-fish.webp",
+        "photoAlt": "Whole fish with greens, mushrooms, and citrus"
+      }
+    ]
+  },
+  {
+    "id": "coco-ichibanya-hysan-place",
+    "name": "CoCo Ichibanya (Hysan Place)",
+    "address": "Shop 1106, 11/F, Hysan Place, 500 Hennessy Rd, Causeway Bay, Hong Kong",
+    "latitude": 22.2797,
+    "longitude": 114.18382,
+    "photo": "./photos/coco-ichibanya-hysan-place-curry.webp",
+    "photoAlt": "Japanese curry with rice and sliced meat",
+    "hidden": true,
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "region": "hongKong"
+  },
+  {
+    "id": "sijie-sichuan",
+    "name": "Sijie Sichuan Restaurant",
+    "address": "10/F, 3 Yiu Wa St, Causeway Bay, Hong Kong",
+    "latitude": 22.27765,
+    "longitude": 114.1823,
+    "photo": "./photos/sijie-sichuan-dinner.webp",
+    "photoAlt": "Sichuan dishes with green beans, noodles, and chiles",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "region": "hongKong",
+    "categories": [
+      "Chinese"
+    ]
+  },
+  {
+    "id": "lei-garden-wan-chai",
+    "name": "Lei Garden (Wan Chai)",
+    "address": "1/F, CNT Tower, 338 Hennessy Rd, Wan Chai, Hong Kong",
+    "latitude": 22.27826,
+    "longitude": 114.17872,
+    "photo": "./photos/lei-garden-wan-chai-dinner.webp",
+    "photoAlt": "Cantonese dishes, dim sum, and tea on a round table",
+    "visits": [
+      {
+        "date": null
+      },
+      {
+        "date": null
+      }
+    ],
+    "region": "hongKong",
+    "categories": [
+      "Chinese"
+    ]
+  },
+  {
+    "id": "spinasse",
+    "name": "Spinasse",
+    "address": "1531 14th Ave, Seattle, WA",
+    "latitude": 47.61506,
+    "longitude": -122.3144,
+    "photo": "./photos/spinasse-stuffed-onions.webp",
+    "photoAlt": "Stuffed onions with pine nuts, served beside bread",
+    "hidden": true,
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "region": "seattle"
+  },
+  {
+    "id": "chengdu-taste-seattle",
+    "name": "Chengdu Taste",
+    "address": "504 5th Ave S, Seattle, WA",
+    "latitude": 47.598234,
+    "longitude": -122.327513,
+    "photo": "./photos/chengdu-taste-seattle-spread.webp",
+    "photoAlt": "Sichuan dishes with chiles, shredded potatoes, and green beans",
+    "hidden": true,
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "region": "seattle",
+    "categories": [
+      "Chinese"
+    ]
+  },
+  {
+    "id": "kings-joy",
+    "name": "King’s Joy (京兆尹)",
+    "address": "北京市东城区五道营胡同2号",
+    "latitude": 39.9482,
+    "longitude": 116.4161,
+    "region": "beijing",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/kings-joy-sweets-stand.webp",
+    "photoAlt": "Small sweets on a circular three-tier stand",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/kings-joy-menu.webp",
+        "photoAlt": "Bilingual King’s Joy tasting menu",
+        "photoCrop": "menu"
+      },
+      {
+        "photo": "./photos/kings-joy-amuse-bouches.webp",
+        "photoAlt": "Three small bites on a textured white plate"
+      },
+      {
+        "photo": "./photos/kings-joy-tea.webp",
+        "photoAlt": "Ceramic teapot and cup of tea"
+      },
+      {
+        "photo": "./photos/kings-joy-blackberry-course.webp",
+        "photoAlt": "Blackberries and small bites arranged on a red strip"
+      },
+      {
+        "photo": "./photos/kings-joy-tartlet.webp",
+        "photoAlt": "Tartlet with green and white pearls and a pink flower"
+      },
+      {
+        "photo": "./photos/kings-joy-layered-course.webp",
+        "photoAlt": "Layered course topped with a pale green crisp"
+      },
+      {
+        "photo": "./photos/kings-joy-greens-and-mushrooms.webp",
+        "photoAlt": "Greens and mushrooms in a black bowl"
+      },
+      {
+        "photo": "./photos/kings-joy-soup-dumpling.webp",
+        "photoAlt": "Pleated soup dumpling served in a steamer"
+      },
+      {
+        "photo": "./photos/kings-joy-rice.webp",
+        "photoAlt": "Rice and three accompaniments on a wooden tray"
+      },
+      {
+        "photo": "./photos/kings-joy-cakes.webp",
+        "photoAlt": "Two small cakes in flower-shaped dishes"
+      },
+      {
+        "photo": "./photos/kings-joy-pudding.webp",
+        "photoAlt": "Golden pudding in a pale blue ceramic bowl"
+      }
+    ]
+  },
+  {
+    "id": "chen-peng-peng-oct-harbour",
+    "name": "陈鹏鹏潮汕菜（欢乐海岸）",
+    "address": "深圳市南山区滨海大道2008号欢乐海岸曲水湾21栋1层",
+    "latitude": 22.52941,
+    "longitude": 113.98329,
+    "region": "shenzhen",
+    "categories": [
+      "Chinese"
+    ],
+    "hidden": true,
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/chen-peng-peng-oct-harbour-spread.webp",
+    "photoAlt": "Teochew dishes with sliced meat, whole fish, and congee"
+  },
+  {
+    "id": "wanzhou-grilled-fish-huaxi",
+    "name": "万州烤鱼干锅",
+    "address": "成都市武侯区林荫中街8号附五号",
+    "latitude": 30.6378,
+    "longitude": 104.0721,
+    "region": "chengdu",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/wanzhou-grilled-fish-huaxi-grilled-fish.webp",
+    "photoAlt": "Grilled fish with lotus root, bean sprouts, and dried chiles"
+  },
+  {
+    "id": "shentang-sweet-water-noodles",
+    "name": "沈堂甜水面",
+    "address": "成都市武侯区芳草街新能巷2号附5号",
+    "latitude": 30.63442,
+    "longitude": 104.05199,
+    "region": "chengdu",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/shentang-sweet-water-noodles-noodles.webp",
+    "photoAlt": "Two bowls of noodles beside a bowl of tofu pudding"
+  },
+  {
+    "id": "jingze-yachu",
+    "name": "晶泽雅厨（川大店，待确认）",
+    "address": "成都市武侯区南台路8号二楼",
+    "latitude": 30.64529,
+    "longitude": 104.07136,
+    "region": "chengdu",
+    "categories": [
+      "Chinese"
+    ],
+    "hidden": true,
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/jingze-yachu-black-duck.webp",
+    "photoAlt": "Sliced dark-glazed duck with dipping sauce",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/jingze-yachu-whole-fish.webp",
+        "photoAlt": "Whole fish topped with scallions and chiles"
+      }
+    ]
+  },
+  {
+    "id": "ye-hunan-qiaochengfang",
+    "name": "野·湖南（侨城坊店）",
+    "address": "深圳市南山区侨香路4080号侨城坊B栋L209",
+    "latitude": 22.555,
+    "longitude": 113.97527,
+    "region": "shenzhen",
+    "categories": [
+      "Chinese"
+    ],
+    "hidden": true,
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/ye-hunan-qiaochengfang-stir-fries.webp",
+    "photoAlt": "Two stir-fries, including a plate of greens"
+  },
+  {
+    "id": "xi-gong-guan-qiaochengfang",
+    "name": "喜公馆（侨城坊店）",
+    "address": "深圳市南山区侨香路4080号侨城坊A座1楼101号铺",
+    "latitude": 22.55457,
+    "longitude": 113.97542,
+    "region": "shenzhen",
+    "categories": [
+      "Chinese"
+    ],
+    "hidden": true,
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/xi-gong-guan-qiaochengfang-sichuan-style-broth.webp",
+    "photoAlt": "A bowl of red broth with green chiles beside a bowl of peppercorns"
+  },
+  {
+    "id": "xu-jia-cai",
+    "name": "许家菜（望江店）",
+    "address": "成都市武侯区望江路1号格林威治广场8幢附1号",
+    "latitude": 30.63986,
+    "longitude": 104.0876,
+    "region": "chengdu",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/xu-jia-cai-dinner.webp",
+    "photoAlt": "Several dishes with chile oil and a bowl of soft-boiled eggs",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/xu-jia-cai-squab.webp",
+        "photoAlt": "Glazed squab served on a dark stone with Sichuan peppercorns"
+      }
+    ]
+  },
+  {
+    "id": "yuan-ba-li",
+    "name": "院八里",
+    "address": "成都市锦江区莲花北路124号（莲花西路与莲花北路交叉路口）",
+    "latitude": 30.641,
+    "longitude": 104.095,
+    "region": "chengdu",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/yuan-ba-li-dinner.webp",
+    "photoAlt": "Two Sichuan dishes with green peppers and red chile oil"
+  },
+  {
+    "id": "zhuan-zhuan-hui-liangui",
+    "name": "转转会（莲桂店）",
+    "address": "成都市锦江区莲花南路27号",
+    "latitude": 30.6387,
+    "longitude": 104.0946,
+    "region": "chengdu",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/zhuan-zhuan-hui-liangui-dinner.webp",
+    "photoAlt": "Sliced pork stir-fried with green peppers"
+  },
+  {
+    "id": "wu-shi-hui",
+    "name": "吴氏荟",
+    "address": "成都市锦江区宏济中路39号附17号",
+    "latitude": 30.648,
+    "longitude": 104.093,
+    "region": "chengdu",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/wu-shi-hui-dinner.webp",
+    "photoAlt": "Whole fish covered with chiles alongside two Sichuan dishes"
+  },
+  {
+    "id": "wang-shun-ge-xiangyun",
+    "name": "旺顺阁鱼头泡饼（祥云小镇店）",
+    "address": "北京市顺义区中粮祥云小镇南区12号楼201",
+    "latitude": 40.086,
+    "longitude": 116.5297,
+    "region": "beijing",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/wang-shun-ge-fish-and-flatbread.webp",
+    "photoAlt": "Braised fish head with flatbread and greens",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/wang-shun-ge-soup.webp",
+        "photoAlt": "Soup served in a clay pot with two bowls"
       }
     ]
   }

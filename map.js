@@ -1,12 +1,14 @@
 import { text, reviewParagraph, showMapDialog } from './dom.js';
-import { placePresentation, reviewCard } from './place-popup.js';
+import { placePresentation, reviewCard } from './place-popup.js?v=photo-carousel';
 import { tastingButton } from './tasting-article.js';
 import { keepPopupClearOfOverlays, POPUP_WIDTH } from './popup-layout.js';
 import { createPinIcons } from './pin-icons.js';
 import { updateScrollIndicator } from './scroll-indicator.js';
 
 const PHILADELPHIA_CENTER = [39.9495, -75.1719];
+const CHINA_BOUNDS = [[18, 73], [54, 135]];
 const CITY_ZOOM = 16;
+const FULL_MAP_CODE = 'squibmap';
 const status = document.querySelector('#status');
 
 function showStatus(message) {
@@ -58,18 +60,31 @@ const filters = {
   spots: { description: 'We like food a lot. Here are some of our favorite places.', matches: place => place.ourSpot === true },
   croissants: { description: 'Lian is a big croissant fan. Jasper has recently been brought aboard the croissant ship.',
     matches: place => place.visits?.some(visit => visit.food === 'Croissant') },
-  chinese: { description: 'Chinese food spots we’ve visited',
+  chinese: { description: 'Here are some Chinese restaurants we like.',
     matches: place => place.categories?.includes('Chinese') ||
       place.visits?.some(visit => visit.food === 'Chinese') }
 };
 
 const categorySlugs = { all: 'all', spots: 'favorites', croissants: 'croissants', chinese: 'chinese' };
 
-const regionLabels = { philly: 'Philly', bayArea: 'the Bay Area', newYork: 'New York' };
+const regionLabels = {
+  philly: 'Philly',
+  bayArea: 'the Bay Area',
+  newYork: 'New York',
+  china: 'China'
+};
+
+const chinaCities = {
+  beijing: 'Beijing',
+  chengdu: 'Chengdu',
+  guangzhou: 'Guangzhou',
+  hongKong: 'Hong Kong',
+  shenzhen: 'Shenzhen'
+};
 
 function placeRegion({ place }) {
-  return place.address.endsWith(', CA') ? 'bayArea' :
-    place.address.endsWith(', NY') ? 'newYork' : 'philly';
+  return place.region ?? (place.address.endsWith(', CA') ? 'bayArea' :
+    place.address.endsWith(', NY') ? 'newYork' : 'philly');
 }
 
 function setUpPanelToggles(map, stack) {
@@ -149,6 +164,7 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
   const closePanels = setUpPanelToggles(map, panelStack);
   const title = document.querySelector('main > header');
   const pins = L.layerGroup().addTo(map);
+  let fullMap = false;
 
   if (panelScroll) {
     function updatePanelFade() {
@@ -191,12 +207,17 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
     panelBox.dataset.filter = filter;
     map.closePopup();
     if (previousFilter && previousFilter !== filter) {
-      map.setView(PHILADELPHIA_CENTER, CITY_ZOOM, { animate: false });
+      if (filter === 'chinese') {
+        map.fitBounds(CHINA_BOUNDS, { padding: [24, 24], animate: false });
+      } else {
+        map.setView(PHILADELPHIA_CENTER, CITY_ZOOM, { animate: false });
+      }
     }
     pins.clearLayers();
     panel.replaceChildren();
     regionList.replaceChildren();
-    const visible = entries.filter(({ place }) => matches(place));
+    const accessible = fullMap ? entries : entries.filter(({ place }) => !place.hidden);
+    const visible = accessible.filter(({ place }) => matches(place));
     for (const { place, marker } of visible) {
       let card;
       marker.setIcon(icons[filter]);
@@ -215,12 +236,13 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
     }
 
     const category = buttons.find(button => button.dataset.filter === filter).textContent;
-    for (const [region, label] of Object.entries(regionLabels)) {
-      const places = visible.filter(entry => placeRegion(entry) === region);
-      const showEmptyRegion = filter === 'spots' && region !== 'newYork';
-      if (!places.length && !showEmptyRegion) continue;
-      const target = places.length ? places : entries.filter(entry => placeRegion(entry) === region);
-      if (!target.length) continue;
+    function addRegion(container, region, label, includesRegion = key => key === region) {
+      const includesPlace = entry => includesRegion(placeRegion(entry));
+      const places = visible.filter(includesPlace);
+      const showEmptyRegion = filter === 'spots' && (region === 'philly' || region === 'bayArea');
+      if (!places.length && !showEmptyRegion) return false;
+      const target = places.length ? places : accessible.filter(includesPlace);
+      if (!target.length) return false;
       const button = text('button', label);
       button.type = 'button';
       button.onclick = () => {
@@ -235,7 +257,28 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
       const row = document.createElement('div');
       row.className = 'region-row';
       row.append(button, listButton);
-      regionList.append(row);
+      container.append(row);
+      return true;
+    }
+
+    const regions = filter === 'chinese'
+      ? ['china', 'newYork', 'philly']
+      : Object.keys(regionLabels);
+    for (const region of regions) {
+      const label = regionLabels[region];
+      if (region === 'china') {
+        const hasChina = addRegion(regionList, region, label, key => Object.hasOwn(chinaCities, key));
+        if (hasChina && filter === 'chinese') {
+          const cities = document.createElement('div');
+          cities.className = 'region-cities';
+          for (const [city, cityLabel] of Object.entries(chinaCities)) {
+            addRegion(cities, city, cityLabel);
+          }
+          regionList.append(cities);
+        }
+      } else {
+        addRegion(regionList, region, label);
+      }
     }
   }
 
@@ -256,6 +299,47 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
       select(filter);
     };
   }
+  const access = L.control({ position: 'bottomright' });
+  const accessButton = text('button', '☺︎', 'map-access');
+  accessButton.type = 'button';
+  accessButton.setAttribute('aria-label', 'Unlock full map');
+  accessButton.setAttribute('aria-haspopup', 'dialog');
+  access.onAdd = () => {
+    L.DomEvent.disableClickPropagation(accessButton);
+    return accessButton;
+  };
+  access.addTo(map);
+
+  const dialog = document.querySelector('#map-access-dialog');
+  const form = dialog.querySelector('#map-access-form');
+  const input = form.querySelector('input');
+  const error = form.querySelector('[role="status"]');
+  accessButton.onclick = () => {
+    if (fullMap) {
+      fullMap = false;
+      accessButton.setAttribute('aria-label', 'Unlock full map');
+      select(panelBox.dataset.filter);
+      return;
+    }
+    form.reset();
+    error.textContent = '';
+    showMapDialog(dialog);
+    input.focus();
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (input.value.trim() !== FULL_MAP_CODE) {
+      error.textContent = 'Incorrect code.';
+      input.select();
+      return;
+    }
+    fullMap = true;
+    accessButton.setAttribute('aria-label', 'Return to public map');
+    dialog.close();
+    if (panelBox.dataset.filter === 'all') select('all');
+    else buttons.find(button => button.dataset.filter === 'all').click();
+  };
+
   window.addEventListener('popstate', selectFromUrl);
   selectFromUrl();
 }
@@ -272,7 +356,7 @@ async function start() {
   const map = L.map('map').setView(PHILADELPHIA_CENTER, CITY_ZOOM);
   keepPopupClearOfOverlays(map);
   const icons = createPinIcons(L);
-  const entries = places.filter(place => !place.hidden).map(place => {
+  const entries = places.map(place => {
     const marker = L.marker([place.latitude, place.longitude], {
       icon: icons.all, title: place.name, alt: place.name
     }).bindPopup('', {

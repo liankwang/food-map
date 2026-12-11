@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=photo-carousel">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script type="module" src="./map.js"></script>
+  <script type="module" src="./map.js?v=photo-carousel"></script>
 </head>
 <body>
   <main>
@@ -53,6 +53,11 @@
       <form method="dialog">
         <button class="photo-close" aria-label="Close photo" autofocus>×</button>
       </form>
+      <div class="photo-controls" hidden>
+        <button type="button" class="photo-previous" aria-label="Previous photo">‹</button>
+        <output aria-live="polite"></output>
+        <button type="button" class="photo-next" aria-label="Next photo">›</button>
+      </div>
       <div class="photo-viewer"></div>
     </div>
   </dialog>
@@ -75,6 +80,19 @@
       </form>
       <h2 id="place-list-title"></h2>
       <article id="place-list-content"></article>
+    </div>
+  </dialog>
+  <dialog id="map-access-dialog" class="map-dialog" aria-labelledby="map-access-title">
+    <div class="dialog-scroll">
+      <form method="dialog">
+        <button class="tasting-close" aria-label="Close">×</button>
+      </form>
+      <h2 id="map-access-title">Full map</h2>
+      <form id="map-access-form">
+        <label>Map code <input type="password" required></label>
+        <button type="submit">Unlock</button>
+        <p role="status"></p>
+      </form>
     </div>
   </dialog>
 </body>

@@ -1,14 +1,37 @@
 import { text, reviewParagraph } from './dom.js';
 import { tastingButton } from './tasting-article.js';
-import { openPhoto } from './photo-dialog.js';
+import { openPhoto } from './photo-dialog.js?v=photo-carousel';
 
 export function placePresentation(place, filter) {
   return { ...place, ...place.popupByFilter?.[filter] };
 }
 
+function photoFrame(place, { photo, photoAlt, photoPosition, photoCrop, rotatePhoto }, tag = 'div') {
+  const image = document.createElement('img');
+  image.className = 'review-photo';
+  image.alt = photoAlt || place.name;
+  image.src = photo;
+  if (photoPosition) image.style.objectPosition = photoPosition;
+  const frame = document.createElement(tag);
+  frame.className = 'review-photo-frame';
+  if (photoCrop === 'soft-serve') frame.classList.add('soft-serve-crop');
+  if (photoCrop === 'landscape') frame.classList.add('landscape-crop');
+  if (photoCrop === 'menu') frame.classList.add('menu-crop');
+  frame.classList.toggle('rotate-photo', Boolean(rotatePhoto));
+  frame.classList.toggle('rotate-photo-left', rotatePhoto === 'left');
+  const fitPortrait = () => {
+    frame.classList.toggle('portrait-photo',
+      !rotatePhoto && photoCrop !== 'landscape' && image.naturalHeight > image.naturalWidth);
+  };
+  image.addEventListener('load', fitPortrait);
+  if (image.complete) fitPortrait();
+  frame.append(image);
+  return frame;
+}
+
 export function reviewCard(place, filter, places, tastings) {
-  const { photo, photoAlt, photoPosition, photoCrop, rotatePhoto, review } =
-    placePresentation(place, filter);
+  const presentation = placePresentation(place, filter);
+  const { review } = presentation;
   const card = document.createElement('div');
   card.className = 'entry';
   const address = text('a', place.address, 'street');
@@ -17,34 +40,23 @@ export function reviewCard(place, filter, places, tastings) {
   address.target = '_blank';
   address.rel = 'noopener';
   card.append(text('h3', place.name), address);
-  if (photo) {
-    const image = document.createElement('img');
-    image.className = 'review-photo';
-    image.alt = photoAlt || place.name;
-    image.src = photo;
-    if (photoPosition) image.style.objectPosition = photoPosition;
-    const frame = document.createElement('button');
-    frame.type = 'button';
-    frame.className = 'review-photo-frame';
-    frame.setAttribute('aria-label', `Enlarge photo of ${place.name}`);
-    frame.setAttribute('aria-haspopup', 'dialog');
-    frame.setAttribute('aria-controls', 'photo-dialog');
-    frame.addEventListener('click', event => {
+  const photos = [
+    ...(presentation.photo ? [presentation] : []),
+    ...(presentation.additionalPhotos ?? [])
+  ];
+  if (photos.length) {
+    const thumbnail = photoFrame(place, photos[0], 'button');
+    thumbnail.type = 'button';
+    thumbnail.setAttribute('aria-label', photos.length > 1
+      ? `View ${photos.length} photos of ${place.name}`
+      : `Enlarge photo: ${thumbnail.querySelector('img').alt}`);
+    thumbnail.setAttribute('aria-haspopup', 'dialog');
+    thumbnail.setAttribute('aria-controls', 'photo-dialog');
+    thumbnail.addEventListener('click', event => {
       event.stopPropagation();
-      openPhoto(place, frame);
+      openPhoto(place, thumbnail, photos.length, index => photoFrame(place, photos[index]));
     });
-    if (photoCrop === 'soft-serve') frame.classList.add('soft-serve-crop');
-    if (photoCrop === 'landscape') frame.classList.add('landscape-crop');
-    frame.classList.toggle('rotate-photo', Boolean(rotatePhoto));
-    frame.classList.toggle('rotate-photo-left', rotatePhoto === 'left');
-    const fitPortrait = () => {
-      frame.classList.toggle('portrait-photo',
-        !rotatePhoto && photoCrop !== 'landscape' && image.naturalHeight > image.naturalWidth);
-    };
-    image.addEventListener('load', fitPortrait);
-    if (image.complete) fitPortrait();
-    frame.append(image);
-    card.append(frame);
+    card.append(thumbnail);
   }
   if (review) card.append(reviewParagraph(review));
 
