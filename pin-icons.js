@@ -13,10 +13,10 @@ export function createPinIcons(leaflet) {
     iconSize: [28, 34], iconAnchor: [14, 33], popupAnchor: [0, -29]
   });
   const icons = {};
-  for (const [filter, symbol] of Object.entries(symbols)) {
+  for (const [filter, symbol] of Object.entries({ ...symbols, muted: symbols.all })) {
     icons[filter] = icon(`
       <svg class="category-pin" viewBox="0 0 32 39" aria-hidden="true" focusable="false">
-        <path d="${pinShape}"/>
+        <path ${filter === 'muted' ? 'fill="#aeb5b2"' : ''} d="${pinShape}"/>
         <path class="category-pin-edge" d="${pinShape}"/>
         <path fill="#fff" d="${symbol}"/>
         ${filter === 'croissants' ? `<path class="category-pin-folds" d="${croissantFolds}"/>` : ''}

@@ -2,7 +2,7 @@ import { text, reviewParagraph, showMapDialog } from './dom.js';
 import { placePresentation, reviewCard } from './place-popup.js?v=photo-carousel';
 import { tastingButton } from './tasting-article.js';
 import { keepPopupClearOfOverlays, POPUP_WIDTH } from './popup-layout.js';
-import { createPinIcons } from './pin-icons.js';
+import { createPinIcons } from './pin-icons.js?v=trip-focus';
 import { updateScrollIndicator } from './scroll-indicator.js';
 
 const PHILADELPHIA_CENTER = [39.9495, -75.1719];
@@ -36,10 +36,18 @@ async function addStreetMap(map) {
   const layer = L.tileLayer('https://api.maptiler.com/maps/dataviz-v4/256/{z}/{x}/{y}.png?key=' + encodeURIComponent(key), {
     attribution: '<a href="https://www.maptiler.com/copyright/">© MapTiler</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
     maxZoom: 20,
+    noWrap: true,
     crossOrigin: true
   });
-  layer.on('tileerror', () => showStatus('Street tiles could not load. Check your connection and MapTiler key’s allowed origins.'));
-  layer.on('tileload', () => { status.hidden = true; });
+  let loadedTiles = 0;
+  layer.on('loading', () => { loadedTiles = 0; });
+  layer.on('tileload', () => {
+    loadedTiles++;
+    status.hidden = true;
+  });
+  layer.on('load', () => {
+    if (!loadedTiles) showStatus('Street tiles could not load. Check your connection and MapTiler key’s allowed origins.');
+  });
   layer.addTo(map);
   const brand = L.control({ position: 'bottomleft' });
   brand.onAdd = () => {
@@ -249,8 +257,11 @@ function setUpFilters(map, entries, placesById, tastings, trips, icons) {
 
     if (!visibleTrips.length) {
       regionList.append(text('p', 'No trips logged yet.'));
+      map.setView(PHILADELPHIA_CENTER, CITY_ZOOM, { animate: false });
       return;
     }
+
+    const markers = new Set(visibleTrips.flatMap(trip => trip.stops.map(({ marker }) => marker)));
 
     for (const trip of visibleTrips) {
       if (trip.showRoute && trip.coordinates.length > 1) {
@@ -263,6 +274,7 @@ function setUpFilters(map, entries, placesById, tastings, trips, icons) {
       for (const { place, marker } of trip.stops) {
         let card;
         marker.setIcon(icons.all);
+        marker.setZIndexOffset(0);
         marker.setPopupContent(() => card ??= reviewCard(place, 'trips', placesById, tastings));
         pins.addLayer(marker);
       }
@@ -270,6 +282,11 @@ function setUpFilters(map, entries, placesById, tastings, trips, icons) {
       button.type = 'button';
       button.onclick = () => {
         closePanels();
+        const selected = new Set(trip.stops.map(({ marker }) => marker));
+        for (const marker of markers) {
+          marker.setIcon(selected.has(marker) ? icons.all : icons.muted);
+          marker.setZIndexOffset(selected.has(marker) ? 100 : 0);
+        }
         frameRoute(trip.coordinates);
       };
       const stops = text('button', '(view list)', 'view-list');
@@ -289,15 +306,14 @@ function setUpFilters(map, entries, placesById, tastings, trips, icons) {
     const { description: caption, matches } = filters[filter];
     buttons.forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === filter));
     description.textContent = caption;
-    const previousFilter = panelBox.dataset.filter;
     panelBox.dataset.filter = filter;
     map.closePopup();
-    if (previousFilter && previousFilter !== filter) {
-      if (filter === 'chinese') {
-        map.fitBounds(CHINA_BOUNDS, { padding: [24, 24], animate: false });
-      } else {
-        map.setView(PHILADELPHIA_CENTER, CITY_ZOOM, { animate: false });
-      }
+    closePanels();
+    if (panelScroll) panelScroll.scrollTop = 0;
+    if (filter === 'chinese') {
+      map.fitBounds(CHINA_BOUNDS, { padding: [24, 24], animate: false });
+    } else if (filter !== 'trips') {
+      map.setView(PHILADELPHIA_CENTER, CITY_ZOOM, { animate: false });
     }
     pins.clearLayers();
     panel.replaceChildren();
@@ -312,6 +328,7 @@ function setUpFilters(map, entries, placesById, tastings, trips, icons) {
     for (const { place, marker } of visible) {
       let card;
       marker.setIcon(icons[filter]);
+      marker.setZIndexOffset(0);
       marker.setPopupContent(() => card ??= reviewCard(place, filter, placesById, tastings));
       pins.addLayer(marker);
     }
@@ -377,16 +394,17 @@ function setUpFilters(map, entries, placesById, tastings, trips, icons) {
   function selectFromUrl() {
     const category = new URL(location.href).searchParams.get('category');
     const filter = Object.keys(categorySlugs).find(key => categorySlugs[key] === category) ?? defaultFilter;
-    if (panelBox.dataset.filter !== filter || !regionList.hasChildNodes()) select(filter);
+    select(filter);
   }
 
   for (const button of buttons) {
     button.onclick = () => {
       const filter = button.dataset.filter;
-      if (panelBox.dataset.filter === filter) return;
-      const url = new URL(location.href);
-      url.searchParams.set('category', categorySlugs[filter]);
-      history.pushState(null, '', url);
+      if (panelBox.dataset.filter !== filter) {
+        const url = new URL(location.href);
+        url.searchParams.set('category', categorySlugs[filter]);
+        history.pushState(null, '', url);
+      }
       select(filter);
     };
   }
@@ -444,7 +462,15 @@ async function start() {
     readJSON('./places.json'), readJSON('./tastings.json'), readJSON('./trips.json')
   ]);
   const placesById = new Map(places.filter(place => place.id).map(place => [place.id, place]));
-  const map = L.map('map').setView(PHILADELPHIA_CENTER, CITY_ZOOM);
+  const mapElement = document.querySelector('#map');
+  const worldZoom = () => Math.max(0, Math.log2(mapElement.clientWidth / 256));
+  const map = L.map(mapElement, {
+    minZoom: worldZoom(),
+    zoomSnap: 0,
+    maxBounds: [[-85.051129, -180], [85.051129, 180]],
+    maxBoundsViscosity: 1
+  }).setView(PHILADELPHIA_CENTER, CITY_ZOOM);
+  map.on('resize', () => map.setMinZoom(worldZoom()));
   keepPopupClearOfOverlays(map);
   const icons = createPinIcons(L);
   const entries = places.map(place => {
