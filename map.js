@@ -1,7 +1,7 @@
 import { text, reviewParagraph, showMapDialog } from './dom.js';
 import { placePresentation, reviewCard } from './place-popup.js?v=photo-carousel';
 import { tastingButton } from './tasting-article.js';
-import { keepPopupClearOfOverlays, POPUP_WIDTH } from './popup-layout.js';
+import { keepPopupClearOfOverlays, POPUP_WIDTH } from './popup-layout.js?v=initial-pan';
 import { createPinIcons } from './pin-icons.js?v=trip-focus';
 import { updateScrollIndicator } from './scroll-indicator.js';
 

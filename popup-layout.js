@@ -36,6 +36,7 @@ export function keepPopupClearOfOverlays(map) {
   const panels = ['.region-panel', '.map-info'].map(selector => document.querySelector(selector));
   const panelStack = document.querySelector('.map-panel-stack');
   let activePopup;
+  let needsInitialPan = false;
   const observer = new ResizeObserver(schedule);
 
   function schedule() {
@@ -60,12 +61,16 @@ export function keepPopupClearOfOverlays(map) {
         activePopup.update();
       }
       updateScrollIndicator(activePopup.getElement().querySelector('.leaflet-popup-content'));
-      panPopupIntoView(map, activePopup, titleRect, panelRects);
+      if (needsInitialPan) {
+        needsInitialPan = false;
+        panPopupIntoView(map, activePopup, titleRect, panelRects);
+      }
     });
   }
 
   map.on('popupopen', ({ popup }) => {
     activePopup = popup;
+    needsInitialPan = true;
     observer.disconnect();
     observer.observe(title);
     panels.forEach(panel => observer.observe(panel));
@@ -76,9 +81,11 @@ export function keepPopupClearOfOverlays(map) {
   map.on('popupclose', ({ popup }) => {
     if (popup !== activePopup) return;
     activePopup = undefined;
+    needsInitialPan = false;
     popup.getElement().querySelector('.popup-scroll-thumb')?.classList.remove('is-scrolling');
     observer.disconnect();
     cancelAnimationFrame(frame);
   });
-  map.on('zoomend resize', schedule);
+  map.on('dragstart', () => { needsInitialPan = false; });
+  map.on('resize', schedule);
 }

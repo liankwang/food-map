@@ -105,7 +105,7 @@
         "review": "Nice little French bakery. Our favorite croissant in the area."
       },
       "croissants": {
-        "review": "A relatively humble and sweet croissant. Jasper's favorite in the area."
+        "review": "A relatively humble and sweet croissant."
       }
     },
     "latitude": 39.949197,
@@ -587,7 +587,7 @@
     "longitude": -75.170403,
     "popupByFilter": {
       "croissants": {
-        "review": "A wonderfully textured, well-developed croissant. Lian's favorite in the area."
+        "review": "A wonderfully textured, well-developed croissant. Lian's favorite in Philly"
       }
     },
     "visits": [
@@ -605,7 +605,7 @@
     "longitude": -75.160803,
     "popupByFilter": {
       "croissants": {
-        "review": "The most traditional, pleasantly neutral, all around balanced croissant we’ve tried. Jasper’s new favorite."
+        "review": "The most traditional, pleasantly neutral, all around balanced croissant we’ve tried. Jasper's favorite in Philly."
       }
     },
     "visits": [
@@ -2019,7 +2019,10 @@
       }
     ],
     "photo": "./photos/hing-kee-claypot-rice-claypot-rice.webp",
-    "photoAlt": "Two clay pots of rice with savory toppings"
+    "photoAlt": "Two clay pots of rice with savory toppings",
+    "categories": [
+      "Chinese"
+    ]
   },
   {
     "id": "little-bao-hong-kong",
@@ -2049,7 +2052,10 @@
       }
     ],
     "photo": "./photos/liulitutun-noodles-hualien-noodle-spread.webp",
-    "photoAlt": "Noodles and shared sides on a table"
+    "photoAlt": "Noodles and shared sides on a table",
+    "categories": [
+      "Chinese"
+    ]
   },
   {
     "id": "silks-palace-taipei",
@@ -2064,7 +2070,10 @@
       }
     ],
     "photo": "./photos/silks-palace-taipei-braised-pork.webp",
-    "photoAlt": "A piece of braised pork tied with string and served in sauce"
+    "photoAlt": "A piece of braised pork tied with string and served in sauce",
+    "categories": [
+      "Chinese"
+    ]
   },
   {
     "id": "sinchao-rice-shoppe",
@@ -2085,6 +2094,9 @@
         "photo": "./photos/sinchao-rice-shoppe-stir-fry.webp",
         "photoAlt": "A pan of stir-fry served with rice"
       }
+    ],
+    "categories": [
+      "Chinese"
     ]
   },
   {
@@ -2121,7 +2133,10 @@
       }
     ],
     "photo": "./photos/din-tai-fung-a13-dumplings-and-sides.webp",
-    "photoAlt": "A table of dumplings and sides at Din Tai Fung"
+    "photoAlt": "A table of dumplings and sides at Din Tai Fung",
+    "categories": [
+      "Chinese"
+    ]
   },
   {
     "id": "ice-world-linjiang",
@@ -2328,6 +2343,9 @@
       {
         "date": null
       }
+    ],
+    "categories": [
+      "Chinese"
     ]
   },
   {
