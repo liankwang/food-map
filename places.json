@@ -352,7 +352,13 @@
       }
     ],
     "photo": "./photos/backhaus.jpg",
-    "photoAlt": "A box of pastries from Backhaus"
+    "photoAlt": "A box of pastries from Backhaus",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/backhaus-pastries-and-coffee.webp",
+        "photoAlt": "Three pastries with a cup of coffee"
+      }
+    ]
   },
   {
     "id": "mademoiselle-colette",
@@ -529,7 +535,8 @@
         "date": null,
         "food": "Croissant"
       }
-    ]
+    ],
+    "hidden": true
   },
   {
     "id": "cafe-lutecia",
@@ -1038,13 +1045,18 @@
     "longitude": -122.3144,
     "photo": "./photos/spinasse-stuffed-onions.webp",
     "photoAlt": "Stuffed onions with pine nuts, served beside bread",
-    "hidden": true,
     "visits": [
       {
         "date": null
       }
     ],
-    "region": "seattle"
+    "region": "seattle",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/spinasse-pasta.webp",
+        "photoAlt": "Pasta with grated cheese alongside greens and another pasta dish"
+      }
+    ]
   },
   {
     "id": "chengdu-taste-seattle",
@@ -1054,7 +1066,6 @@
     "longitude": -122.327513,
     "photo": "./photos/chengdu-taste-seattle-spread.webp",
     "photoAlt": "Sichuan dishes with chiles, shredded potatoes, and green beans",
-    "hidden": true,
     "visits": [
       {
         "date": null
@@ -1084,9 +1095,8 @@
     "photoAlt": "Small sweets on a circular three-tier stand",
     "additionalPhotos": [
       {
-        "photo": "./photos/kings-joy-menu.webp",
-        "photoAlt": "Bilingual King’s Joy tasting menu",
-        "photoCrop": "menu"
+        "photo": "./photos/kings-joy-welcome-drink.webp",
+        "photoAlt": "A light-colored drink in a double-walled glass"
       },
       {
         "photo": "./photos/kings-joy-amuse-bouches.webp",
@@ -1105,12 +1115,20 @@
         "photoAlt": "Tartlet with green and white pearls and a pink flower"
       },
       {
+        "photo": "./photos/kings-joy-soup.webp",
+        "photoAlt": "Soup in a ceramic bowl on a wooden tray"
+      },
+      {
         "photo": "./photos/kings-joy-layered-course.webp",
         "photoAlt": "Layered course topped with a pale green crisp"
       },
       {
         "photo": "./photos/kings-joy-greens-and-mushrooms.webp",
         "photoAlt": "Greens and mushrooms in a black bowl"
+      },
+      {
+        "photo": "./photos/kings-joy-golden-drink.webp",
+        "photoAlt": "A golden drink in a stemmed glass"
       },
       {
         "photo": "./photos/kings-joy-soup-dumpling.webp",
@@ -1127,6 +1145,10 @@
       {
         "photo": "./photos/kings-joy-pudding.webp",
         "photoAlt": "Golden pudding in a pale blue ceramic bowl"
+      },
+      {
+        "photo": "./photos/kings-joy-menu.webp",
+        "photoAlt": "Bilingual King’s Joy tasting menu"
       }
     ]
   },
@@ -1275,7 +1297,7 @@
   {
     "id": "yuan-ba-li",
     "name": "院八里",
-    "address": "成都市锦江区莲花北路124号（莲花西路与莲花北路交叉路口）",
+    "address": "成都市锦江区莲花北路124号",
     "latitude": 30.641,
     "longitude": 104.095,
     "region": "chengdu",
@@ -1349,5 +1371,1129 @@
         "photoAlt": "Soup served in a clay pot with two bowls"
       }
     ]
+  },
+  {
+    "id": "zylberschteins",
+    "name": "Zylberschtein's",
+    "address": "11752 15th Ave NE, Seattle, WA 98125",
+    "latitude": 47.7156303,
+    "longitude": -122.3120857,
+    "region": "seattle",
+    "photo": "./photos/zylberschteins-bagel.webp",
+    "photoAlt": "Bagel from Zylberschtein's",
+    "visits": [
+      {
+        "date": null,
+        "food": "Bagel"
+      }
+    ]
+  },
+  {
+    "id": "xian-noodles-udistrict",
+    "name": "Xi'an Noodles",
+    "address": "5259 University Wy NE, Seattle, WA 98105",
+    "latitude": 47.66819,
+    "longitude": -122.3132,
+    "region": "seattle",
+    "photo": "./photos/xian-noodles-udistrict.webp",
+    "photoAlt": "Bowls of wide hand-pulled noodles",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "categories": [
+      "Chinese"
+    ]
+  },
+  {
+    "id": "skalka",
+    "name": "Skalka",
+    "address": "77 Spring St, Seattle, WA 98104",
+    "latitude": 47.604934,
+    "longitude": -122.337683,
+    "region": "seattle",
+    "photo": "./photos/skalka-khachapuri.webp",
+    "photoAlt": "Close-up of khachapuri",
+    "visits": [
+      {
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "pike-place-market",
+    "name": "Pike Place Market",
+    "address": "85 Pike St, Seattle, WA 98101",
+    "latitude": 47.608427,
+    "longitude": -122.340562,
+    "region": "seattle",
+    "photo": "./photos/pike-place-market-picnic.webp",
+    "photoAlt": "Picnic spread with pasta, charcuterie, and bread",
+    "visits": [
+      {
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "musashis-seattle",
+    "name": "Musashi’s (closed)",
+    "address": "512 S King St, Seattle, WA 98104",
+    "latitude": 47.59813,
+    "longitude": -122.32725,
+    "region": "seattle",
+    "photo": "./photos/musashis-seattle-sushi.webp",
+    "photoAlt": "Nigiri and sushi rolls with a plate of glazed chicken",
+    "visits": [
+      {
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "bellota",
+    "name": "Bellota (closed)",
+    "address": "888 Brannan St, San Francisco, CA",
+    "latitude": 37.772023,
+    "longitude": -122.405777,
+    "region": "bayArea",
+    "hidden": true,
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/bellota-paella.webp",
+    "photoAlt": "A split pan of paella with seafood on one side",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/bellota-tapas.webp",
+        "photoAlt": "Two plates of tapas"
+      }
+    ]
+  },
+  {
+    "id": "pizzikotto-scandiano",
+    "name": "Pizzikotto (Scandiano)",
+    "address": "Via Martiri della Libertà 10, 42019 Scandiano RE, Italy",
+    "latitude": 44.5987,
+    "longitude": 10.6898,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/pizzikotto-scandiano-two-pizzas.webp",
+    "photoAlt": "Two pizzas at Pizzikotto",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/pizzikotto-scandiano-pizza.webp",
+        "photoAlt": "Pizza with tomatoes and greens"
+      }
+    ]
+  },
+  {
+    "id": "caseificio-bio-reggiani",
+    "name": "Caseificio Parmigiano Bio Reggiani",
+    "address": "Via Francesco Baracca 6/A, 41013 Castelfranco Emilia MO, Italy",
+    "latitude": 44.6385,
+    "longitude": 11.0628,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/caseificio-bio-reggiani-cheese-aging-room.webp",
+    "photoAlt": "Rows of Parmigiano wheels in an aging room",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/caseificio-bio-reggiani-cheese-tasting.webp",
+        "photoAlt": "Samples of Parmigiano-Reggiano on a tray"
+      }
+    ]
+  },
+  {
+    "id": "verdenoce-albinea",
+    "name": "Verdenoce",
+    "address": "Via Venturi 9, 42020 Albinea RE, Italy",
+    "latitude": 44.624042,
+    "longitude": 10.647322,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/verdenoce-albinea-breakfast.webp",
+    "photoAlt": "Breakfast plate with eggs, cured meat, and savory slices",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/verdenoce-albinea-terrace.webp",
+        "photoAlt": "Outdoor table overlooking the grounds at Verdenoce"
+      }
+    ]
+  },
+  {
+    "id": "salumificio-conti",
+    "name": "Salumificio Conti",
+    "address": "Strada Fontana 2/A, 43013 Langhirano PR, Italy",
+    "latitude": 44.594,
+    "longitude": 10.253,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/salumificio-conti-prosciutto-aging-room.webp",
+    "photoAlt": "Prosciutto legs hanging to cure",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/salumificio-conti-prosciutto-tasting.webp",
+        "photoAlt": "Sliced prosciutto with a breadstick"
+      }
+    ]
+  },
+  {
+    "id": "mo-mortadella-lab",
+    "name": "Mò! Mortadella Lab",
+    "address": "Via de’ Monari 1/C, 40121 Bologna BO, Italy",
+    "latitude": 44.4966,
+    "longitude": 11.343,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/mo-mortadella-lab-sandwich.webp",
+    "photoAlt": "Mortadella sandwich on its wrapper",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/mo-mortadella-lab-mortadella-panino.webp",
+        "photoAlt": "Mortadella panino on its wrapper"
+      }
+    ]
+  },
+  {
+    "id": "sale-grosso-bologna",
+    "name": "Sale Grosso",
+    "address": "Vicolo de’ Facchini 4/A, 40126 Bologna BO, Italy",
+    "latitude": 44.49721057,
+    "longitude": 11.34832865,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/sale-grosso-bologna-pasta.webp",
+    "photoAlt": "Pasta served on a wide white plate",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/sale-grosso-bologna-starters.webp",
+        "photoAlt": "Shared starters served on a board"
+      },
+      {
+        "photo": "./photos/sale-grosso-bologna-risotto.webp",
+        "photoAlt": "A bowl of risotto topped with herbs"
+      },
+      {
+        "photo": "./photos/sale-grosso-bologna-greens-and-pasta.webp",
+        "photoAlt": "Pasta with greens and grated cheese"
+      },
+      {
+        "photo": "./photos/sale-grosso-bologna-short-pasta.webp",
+        "photoAlt": "Short pasta with sauce"
+      }
+    ]
+  },
+  {
+    "id": "ristorante-badessa",
+    "name": "Ristorante Badessa",
+    "address": "Via Case Secchia 2, 42013 Casalgrande RE, Italy",
+    "latitude": 44.6246,
+    "longitude": 10.7557,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/ristorante-badessa-plated-courses.webp",
+    "photoAlt": "Two courses served on white plates",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/ristorante-badessa-pasta.webp",
+        "photoAlt": "Wide ribbon pasta on a patterned plate"
+      },
+      {
+        "photo": "./photos/ristorante-badessa-small-bite.webp",
+        "photoAlt": "A small plated bite with a green garnish"
+      },
+      {
+        "photo": "./photos/ristorante-badessa-starter.webp",
+        "photoAlt": "A colorful starter on a dark plate"
+      },
+      {
+        "photo": "./photos/ristorante-badessa-dessert-jar.webp",
+        "photoAlt": "Dessert served in a glass jar"
+      }
+    ]
+  },
+  {
+    "id": "rifugio-della-pietra",
+    "name": "Il Rifugio della Pietra",
+    "address": "Viale Bismantova 43/A, 42035 Castelnovo ne’ Monti RE, Italy",
+    "latitude": 44.4199,
+    "longitude": 10.4102,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/rifugio-della-pietra-mushroom-pasta.webp",
+    "photoAlt": "Wide ribbon pasta with mushrooms"
+  },
+  {
+    "id": "banchini-gelato-bologna",
+    "name": "Banchini Gelato",
+    "address": "Bologna, Italy",
+    "latitude": 44.4938,
+    "longitude": 11.343,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/banchini-gelato-bologna-gelato.webp",
+    "photoAlt": "A cup of Banchini gelato with a wafer"
+  },
+  {
+    "id": "da-nello-al-montegrappa",
+    "name": "Ristorante Da Nello al Montegrappa",
+    "address": "Via Monte Grappa 2, 40121 Bologna BO, Italy",
+    "latitude": 44.4957,
+    "longitude": 11.3424,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/da-nello-al-montegrappa-pasta.webp",
+    "photoAlt": "Plates of pasta at Da Nello",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/da-nello-al-montegrappa-tiramisu.webp",
+        "photoAlt": "Tiramisu in a glass dish"
+      },
+      {
+        "photo": "./photos/da-nello-al-montegrappa-fruit-dessert.webp",
+        "photoAlt": "A fruit dessert with cherries and orange pieces"
+      }
+    ]
+  },
+  {
+    "id": "profumo-di-piadina",
+    "name": "Profumo di Piadina",
+    "address": "Via Benedetto Cairoli 24, 48121 Ravenna RA, Italy",
+    "latitude": 44.4169,
+    "longitude": 12.2002,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/profumo-di-piadina-piadine.webp",
+    "photoAlt": "Two folded piadine held in paper"
+  },
+  {
+    "id": "da-pepen-parma",
+    "name": "Da Pepèn",
+    "address": "Vicolo Sant’Ambrogio 2/C, 43121 Parma PR, Italy",
+    "latitude": 44.8016,
+    "longitude": 10.3285,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/da-pepen-parma-sandwiches.webp",
+    "photoAlt": "Sandwiches and savory pastries on their wrappers"
+  },
+  {
+    "id": "corner-ab-bologna",
+    "name": "Corner AB",
+    "address": "Via della Zecca 3, 40121 Bologna BO, Italy",
+    "latitude": 44.49466817,
+    "longitude": 11.3408,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/corner-ab-bologna-pastries.webp",
+    "photoAlt": "Pastries on plates at Corner AB"
+  },
+  {
+    "id": "the-gallery-pizzart",
+    "name": "The Gallery Pizzart",
+    "address": "Galleria Giovanni Falcone e Paolo Borsellino 2, 40123 Bologna BO, Italy",
+    "latitude": 44.4929567,
+    "longitude": 11.341162,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/the-gallery-pizzart-pizza-with-greens.webp",
+    "photoAlt": "Pizza with greens and grated cheese",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/the-gallery-pizzart-pizza-with-cured-meat.webp",
+        "photoAlt": "Pizza topped with thin slices of cured meat"
+      },
+      {
+        "photo": "./photos/the-gallery-pizzart-tomato-basil-pizza.webp",
+        "photoAlt": "Tomato pizza with basil"
+      },
+      {
+        "photo": "./photos/the-gallery-pizzart-green-and-yellow-pizza.webp",
+        "photoAlt": "Pizza with green and yellow toppings"
+      }
+    ]
+  },
+  {
+    "id": "gelateria-galliera-49",
+    "name": "Gelateria Galliera 49",
+    "address": "Via Galliera 49/B, 40121 Bologna BO, Italy",
+    "latitude": 44.5012,
+    "longitude": 11.344,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/gelateria-galliera-49-gelato.webp",
+    "photoAlt": "A cup of gelato topped with chopped nuts"
+  },
+  {
+    "id": "forno-brisa-galliera",
+    "name": "Forno Brisa (Galliera)",
+    "address": "Via Galliera 34/D, 40121 Bologna BO, Italy",
+    "latitude": 44.500422,
+    "longitude": 11.342912,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/forno-brisa-galliera-pizza-slices.webp",
+    "photoAlt": "Slices of bakery pizza",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/forno-brisa-galliera-pastries.webp",
+        "photoAlt": "A pastry and a slice of loaf cake"
+      },
+      {
+        "photo": "./photos/forno-brisa-galliera-croissant-and-coffee.webp",
+        "photoAlt": "A croissant served with coffee"
+      }
+    ]
+  },
+  {
+    "id": "il-cairoli-milan",
+    "name": "Il Cairoli Bar & Restaurant",
+    "address": "Via Cusani 13, 20121 Milano MI, Italy",
+    "latitude": 45.4682,
+    "longitude": 9.1835,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/il-cairoli-milan-first-course.webp",
+    "photoAlt": "A golden first course in a dark bowl",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/il-cairoli-milan-fried-bites.webp",
+        "photoAlt": "Three golden fried bites"
+      },
+      {
+        "photo": "./photos/il-cairoli-milan-risotto.webp",
+        "photoAlt": "A yellow risotto with a green garnish"
+      },
+      {
+        "photo": "./photos/il-cairoli-milan-pasta.webp",
+        "photoAlt": "Pasta with a creamy topping and greens"
+      },
+      {
+        "photo": "./photos/il-cairoli-milan-main-course.webp",
+        "photoAlt": "A main course served with greens"
+      },
+      {
+        "photo": "./photos/il-cairoli-milan-plated-course.webp",
+        "photoAlt": "A plated course with a crisp garnish"
+      },
+      {
+        "photo": "./photos/il-cairoli-milan-green-risotto.webp",
+        "photoAlt": "A green risotto with dark garnish"
+      }
+    ]
+  },
+  {
+    "id": "rivareno-milan",
+    "name": "RivaReno Gelato",
+    "address": "Via Mercato 20, 20121 Milano MI, Italy",
+    "latitude": 45.47155,
+    "longitude": 9.1848,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/rivareno-milan-gelato.webp",
+    "photoAlt": "A cup of gelato topped with chocolate"
+  },
+  {
+    "id": "all-antico-vinaio-milan",
+    "name": "All’Antico Vinaio",
+    "address": "Via Lupetta 12, 20123 Milano MI, Italy",
+    "latitude": 45.4619,
+    "longitude": 9.1868,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "il-cannolo-milan",
+    "name": "Il Cannolo",
+    "address": "Corso Garibaldi 51/A, 20121 Milano MI, Italy",
+    "latitude": 45.4755,
+    "longitude": 9.1838,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/il-cannolo-milan-cannolo.webp",
+    "photoAlt": "A cannolo on orange paper"
+  },
+  {
+    "id": "vero-gelato-milan",
+    "name": "VERO Gelateria",
+    "address": "Corso Garibaldi 60, 20121 Milano MI, Italy",
+    "latitude": 45.47585,
+    "longitude": 9.18405,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/vero-gelato-milan-gelato.webp",
+    "photoAlt": "A cup of gelato on a blue table"
+  },
+  {
+    "id": "caffe-napoli-ticinese",
+    "name": "Caffè Napoli Ticinese",
+    "address": "Corso di Porta Ticinese 14, 20123 Milano MI, Italy",
+    "latitude": 45.4587,
+    "longitude": 9.1812,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/caffe-napoli-ticinese-coffee-and-croissant.webp",
+    "photoAlt": "Coffee and a croissant",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/caffe-napoli-ticinese-filled-pastries.webp",
+        "photoAlt": "Three filled pastries at Caffè Napoli"
+      }
+    ]
+  },
+  {
+    "id": "il-priscio-duomo",
+    "name": "Il Priscio (closed)",
+    "address": "Via Santa Tecla 5, 20122 Milano MI, Italy",
+    "latitude": 45.4633,
+    "longitude": 9.19435,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/il-priscio-duomo-sandwich.webp",
+    "photoAlt": "A filled sandwich on a paper tray",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/il-priscio-duomo-panzerotti.webp",
+        "photoAlt": "Panzerotti in paper sleeves"
+      }
+    ]
+  },
+  {
+    "id": "via-pasteria-corso-italia",
+    "name": "Via Pasteria – Corso Italia",
+    "address": "Corso Italia 16, 20122 Milano MI, Italy",
+    "latitude": 45.4577,
+    "longitude": 9.1876,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/via-pasteria-corso-italia-tomatoes.webp",
+    "photoAlt": "Tomatoes and soft cheese beside a stack of bread",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/via-pasteria-corso-italia-green-pasta.webp",
+        "photoAlt": "Green pasta with tomatoes"
+      },
+      {
+        "photo": "./photos/via-pasteria-corso-italia-gnocchi.webp",
+        "photoAlt": "Gnocchi with tomatoes on a white plate"
+      },
+      {
+        "photo": "./photos/via-pasteria-corso-italia-tiramisu.webp",
+        "photoAlt": "Tiramisu served in a glass"
+      }
+    ]
+  },
+  {
+    "id": "acetaia-giusti-modena",
+    "name": "Acetaia Giusti",
+    "address": "Strada Quattro Ville 155, 41123 Modena MO, Italy",
+    "latitude": 44.69061,
+    "longitude": 10.90052,
+    "region": "italy",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/acetaia-giusti-interior.webp",
+    "photoAlt": "Wood-beamed vinegar aging room at Acetaia Giusti",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/acetaia-giusti-display.webp",
+        "photoAlt": "Glass vessels of balsamic vinegar hanging beneath wooden beams"
+      }
+    ]
+  },
+  {
+    "id": "hing-kee-claypot-rice",
+    "name": "Hing Kee Claypot Rice",
+    "address": "15 Temple St, Yau Ma Tei, Hong Kong",
+    "latitude": 22.31139,
+    "longitude": 114.17012,
+    "region": "hongKong",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/hing-kee-claypot-rice-claypot-rice.webp",
+    "photoAlt": "Two clay pots of rice with savory toppings"
+  },
+  {
+    "id": "little-bao-hong-kong",
+    "name": "Little Bao",
+    "address": "Shop H1, 9 Kingston St, Causeway Bay, Hong Kong",
+    "latitude": 22.2809,
+    "longitude": 114.1865,
+    "region": "hongKong",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/little-bao-hong-kong-bao.webp",
+    "photoAlt": "Two filled bao buns"
+  },
+  {
+    "id": "liulitutun-noodles-hualien",
+    "name": "六里屯麵食專家",
+    "address": "花蓮縣吉安鄉建國路一段302號",
+    "latitude": 23.983,
+    "longitude": 121.586,
+    "region": "taiwan",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/liulitutun-noodles-hualien-noodle-spread.webp",
+    "photoAlt": "Noodles and shared sides on a table"
+  },
+  {
+    "id": "silks-palace-taipei",
+    "name": "Silks Palace",
+    "address": "No. 221, Sec. 2, Zhishan Rd, Shilin District, Taipei, Taiwan",
+    "latitude": 25.1016,
+    "longitude": 121.5475,
+    "region": "taiwan",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/silks-palace-taipei-braised-pork.webp",
+    "photoAlt": "A piece of braised pork tied with string and served in sauce"
+  },
+  {
+    "id": "sinchao-rice-shoppe",
+    "name": "Sinchao Rice Shoppe",
+    "address": "2F, Breeze Xin Yi, No. 68, Sec. 5, Zhongxiao E Rd, Xinyi District, Taipei, Taiwan",
+    "latitude": 25.0409,
+    "longitude": 121.5664,
+    "region": "taiwan",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/sinchao-rice-shoppe-table-spread.webp",
+    "photoAlt": "Shared dishes at Sinchao Rice Shoppe",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/sinchao-rice-shoppe-stir-fry.webp",
+        "photoAlt": "A pan of stir-fry served with rice"
+      }
+    ]
+  },
+  {
+    "id": "a-mei-teahouse",
+    "name": "A-Mei Teahouse",
+    "address": "No. 20, Shixia Ln, Ruifang District, New Taipei City, Taiwan",
+    "latitude": 25.1099,
+    "longitude": 121.8441,
+    "region": "taiwan",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/a-mei-teahouse-tea-and-snacks.webp",
+    "photoAlt": "Tea and snacks set out on a wooden table",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/a-mei-teahouse-tea-service.webp",
+        "photoAlt": "A kettle and teaware at A-Mei Teahouse"
+      }
+    ]
+  },
+  {
+    "id": "din-tai-fung-a13",
+    "name": "Din Tai Fung (A13)",
+    "address": "No. 58, Songren Rd, Xinyi District, Taipei, Taiwan",
+    "latitude": 25.0371,
+    "longitude": 121.5684,
+    "region": "taiwan",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/din-tai-fung-a13-dumplings-and-sides.webp",
+    "photoAlt": "A table of dumplings and sides at Din Tai Fung"
+  },
+  {
+    "id": "ice-world-linjiang",
+    "name": "Ice World Shaved Ice",
+    "address": "No. 65, Linjiang St, Da’an District, Taipei, Taiwan",
+    "latitude": 25.0302,
+    "longitude": 121.5534,
+    "region": "taiwan",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/ice-world-linjiang-mango-shaved-ice.webp",
+    "photoAlt": "Mango shaved ice topped with a scoop of ice cream"
+  },
+  {
+    "id": "channel-islands-santa-cruz",
+    "name": "Channel Islands National Park",
+    "address": "Del Norte Backcountry Campground, Santa Cruz Island, CA",
+    "latitude": 34.011075,
+    "longitude": -119.660341,
+    "region": "losAngeles",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/channel-islands-santa-cruz-camp-cooking.webp",
+    "photoAlt": "Camp stove on a picnic table on Santa Cruz Island",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/channel-islands-santa-cruz-camp-meal.webp",
+        "photoAlt": "Camp meal in an orange bowl"
+      }
+    ]
+  },
+  {
+    "id": "zankou-chicken-pasadena",
+    "name": "Zankou Chicken (Pasadena)",
+    "address": "1296 E Colorado Blvd, Pasadena, CA 91106",
+    "latitude": 34.1458,
+    "longitude": -118.1237,
+    "region": "losAngeles",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/zankou-chicken-pasadena-chicken-plate.webp",
+    "photoAlt": "Chicken with pita, garlic sauce, and pickles"
+  },
+  {
+    "id": "portos-glendale",
+    "name": "Porto’s Bakery",
+    "address": "315 N Brand Blvd, Glendale, CA 91203",
+    "latitude": 34.1504,
+    "longitude": -118.2552,
+    "region": "losAngeles",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/portos-glendale-pastries.webp",
+    "photoAlt": "Assorted pastries in bakery boxes"
+  },
+  {
+    "id": "bang-bang-noodles-culver-city",
+    "name": "Bang Bang Noodles (Culver City, closed)",
+    "address": "9355 Culver Blvd, Suite J, Culver City, CA 90232",
+    "latitude": 34.0252,
+    "longitude": -118.3952,
+    "region": "losAngeles",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/bang-bang-noodles-culver-city-noodles.webp",
+    "photoAlt": "Two bowls of hand-pulled noodles",
+    "categories": [
+      "Chinese"
+    ]
+  },
+  {
+    "id": "chengdu-impression-arcadia",
+    "name": "Chengdu Impression",
+    "address": "21 E Huntington Dr, Arcadia, CA 91006",
+    "latitude": 34.1403,
+    "longitude": -118.0304,
+    "region": "losAngeles",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/chengdu-impression-arcadia-sichuan-spread.webp",
+    "photoAlt": "Sichuan dishes and noodles on a table",
+    "categories": [
+      "Chinese"
+    ]
+  },
+  {
+    "id": "terra-cotta-warrior",
+    "name": "Terra Cotta Warrior",
+    "address": "2555 Judah St, San Francisco, CA 94122",
+    "latitude": 37.7608,
+    "longitude": -122.49,
+    "region": "bayArea",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/terra-cotta-warrior-noodle-spread.webp",
+    "photoAlt": "Noodles, soup, and a sandwich at Terra Cotta Warrior",
+    "categories": [
+      "Chinese"
+    ]
+  },
+  {
+    "id": "volcano-curry",
+    "name": "Volcano Curry",
+    "address": "5454 Geary Blvd, San Francisco, CA 94121",
+    "latitude": 37.7807,
+    "longitude": -122.4781,
+    "region": "bayArea",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/volcano-curry-curry-rice.webp",
+    "photoAlt": "Japanese curry and rice in takeout boxes"
+  },
+  {
+    "id": "harbor-house-inn-elk",
+    "name": "The Harbor House Inn",
+    "address": "5600 S Highway 1, Elk, CA 95432",
+    "latitude": 39.135662,
+    "longitude": -123.719604,
+    "region": "northernCalifornia",
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/harbor-house-inn-elk-bread.webp",
+    "photoAlt": "Sliced bread on a dark plate",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/harbor-house-inn-elk-plated-course.webp",
+        "photoAlt": "A course served in a shallow gray bowl"
+      },
+      {
+        "photo": "./photos/harbor-house-inn-elk-composed-course.webp",
+        "photoAlt": "A composed course with red and green garnishes"
+      },
+      {
+        "photo": "./photos/harbor-house-inn-elk-small-bowl.webp",
+        "photoAlt": "A small plated course with yellow garnish"
+      },
+      {
+        "photo": "./photos/harbor-house-inn-elk-crumble-course.webp",
+        "photoAlt": "A plated course with crumble in a dark bowl"
+      }
+    ]
+  },
+  {
+    "id": "bulgarini-vino-cucina",
+    "name": "Bulgarini Vino Cucina",
+    "address": "749 E Altadena Dr, Altadena, CA 91001",
+    "latitude": 34.190806,
+    "longitude": -118.132139,
+    "region": "losAngeles",
+    "visits": [
+      {
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "intercontinental-kaohsiung",
+    "name": "InterContinental Kaohsiung",
+    "address": "No. 33, Xinguang Rd, Qianzhen District, Kaohsiung, Taiwan",
+    "latitude": 22.6112,
+    "longitude": 120.304,
+    "region": "taiwan",
+    "visits": [
+      {
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "shanghainese-dumpling-grand-hi-lai",
+    "name": "Shanghainese Dumpling Grand Hi-Lai Hotel Branch",
+    "address": "10F, No. 266, Chenggong 1st Rd, Qianjin District, Kaohsiung, Taiwan",
+    "latitude": 22.619478,
+    "longitude": 120.296764,
+    "region": "taiwan",
+    "visits": [
+      {
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "jubaoyuan-summer-palace",
+    "name": "聚宝源（颐和园店）",
+    "address": "北京市海淀区海淀大街27号天使大厦2层",
+    "latitude": 39.9813,
+    "longitude": 116.3014,
+    "region": "beijing",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/jubaoyuan-summer-palace-meal.webp",
+    "photoAlt": "Copper hot pots at 聚宝源"
+  },
+  {
+    "id": "juqi-wangfujing",
+    "name": "局气（王府井apm店）",
+    "address": "北京市东城区王府井大街138号北京apm 6层",
+    "latitude": 39.9144,
+    "longitude": 116.4068,
+    "region": "beijing",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/juqi-wangfujing-meal.webp",
+    "photoAlt": "A dish served with a tall flame at 局气"
+  },
+  {
+    "id": "xibei-financial-street",
+    "name": "西贝（金融街购物中心店）",
+    "address": "北京市西城区金城坊街2号金融街购物中心1期B1层",
+    "latitude": 39.9143,
+    "longitude": 116.3554,
+    "region": "beijing",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/xibei-financial-street-meal.webp",
+    "photoAlt": "Several dishes on a red-checkered table at 西贝"
+  },
+  {
+    "id": "badaling-donkey-huoshao",
+    "name": "驴肉火烧（八达岭）",
+    "address": "北京市延庆区八达岭",
+    "latitude": 40.3598,
+    "longitude": 116.0202,
+    "region": "beijing",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/badaling-donkey-huoshao-huoshao.webp",
+    "photoAlt": "Sliced stuffed flatbreads and stir-fried cabbage"
+  },
+  {
+    "id": "najia-xiaoguan-798",
+    "name": "那家小馆（798店）",
+    "address": "北京市朝阳区酒仙桥北路2号798艺术区北门",
+    "latitude": 39.9879,
+    "longitude": 116.495,
+    "region": "beijing",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/najia-xiaoguan-798-meal.webp",
+    "photoAlt": "Several dishes on a round table at 那家小馆"
+  },
+  {
+    "id": "dongting-chuxiang-financial-street",
+    "name": "洞庭楚湘（金融街丰汇店）",
+    "address": "北京市西城区太平桥大街丰汇时代大厦负一层101",
+    "latitude": 39.9184,
+    "longitude": 116.3611,
+    "region": "beijing",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/dongting-chuxiang-financial-street-meal.webp",
+    "photoAlt": "Shared Hunan dishes on a dark table"
+  },
+  {
+    "id": "jiang-huanghou-jianbing-tiantan",
+    "name": "姜皇后煎饼",
+    "address": "北京市东城区天坛东门",
+    "latitude": 39.8827,
+    "longitude": 116.4218,
+    "region": "beijing",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/jiang-huanghou-jianbing-tiantan-jianbing.webp",
+    "photoAlt": "A folded jianbing in a paper wrapper"
+  },
+  {
+    "id": "fangshan-teahouse-beihai",
+    "name": "仿膳茶社",
+    "address": "北京市西城区北海公园北岸",
+    "latitude": 39.9298,
+    "longitude": 116.3815,
+    "region": "beijing",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/fangshan-teahouse-beihai-tea-and-pastries.webp",
+    "photoAlt": "Tea and colorful pastries on a round glass table",
+    "additionalPhotos": [
+      {
+        "photo": "./photos/fangshan-teahouse-beihai-pastries.webp",
+        "photoAlt": "Two plates of colorful pastries"
+      }
+    ]
+  },
+  {
+    "id": "muyixuan-niujie",
+    "name": "穆益轩清真羊蝎子火锅·烧烤烤串（牛街店）",
+    "address": "北京市西城区牛街4号101",
+    "latitude": 39.8859,
+    "longitude": 116.3635,
+    "region": "beijing",
+    "categories": [
+      "Chinese"
+    ],
+    "visits": [
+      {
+        "date": null
+      }
+    ],
+    "photo": "./photos/muyixuan-niujie-hotpot.webp",
+    "photoAlt": "Lamb hot pot with vegetables and noodles"
   }
 ]

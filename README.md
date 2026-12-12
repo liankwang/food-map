@@ -45,3 +45,7 @@ At narrow widths, the map and book buttons open the two corner panels. Use
   `photo-dialog.js` opens enlarged photos, and `tasting-article.js` renders tasting articles.
 - `popup-layout.js` keeps map popups clear of overlays. `dom.js` and
   `scroll-indicator.js` provide shared rendering and scrolling behavior.
+
+### Trips
+
+Add a trip to `trips.json` with a `name` and an ordered `route` array. Use IDs from `places.json` for food stops and `[latitude, longitude]` pairs for route waypoints. A food stop gets its existing map pin and popup. A waypoint shapes the line without adding a pin. The map draws straight segments between consecutive points, so include intermediate coordinates to trace a road or trail. Set `hidden` to `true` to show the trip only on the unlocked map.

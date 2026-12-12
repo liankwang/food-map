@@ -60,12 +60,13 @@ const filters = {
   spots: { description: 'We like food a lot. Here are some of our favorite places.', matches: place => place.ourSpot === true },
   croissants: { description: 'Lian is a big croissant fan. Jasper has recently been brought aboard the croissant ship.',
     matches: place => place.visits?.some(visit => visit.food === 'Croissant') },
+  trips: { description: 'Food stops along our travels.' },
   chinese: { description: 'Here are some Chinese restaurants we like.',
     matches: place => place.categories?.includes('Chinese') ||
       place.visits?.some(visit => visit.food === 'Chinese') }
 };
 
-const categorySlugs = { all: 'all', spots: 'favorites', croissants: 'croissants', chinese: 'chinese' };
+const categorySlugs = { all: 'all', spots: 'favorites', croissants: 'croissants', chinese: 'chinese', trips: 'trips' };
 
 const regionLabels = {
   philly: 'Philly',
@@ -129,7 +130,7 @@ function openPlaceList(map, category, filter, region, entries) {
   const content = dialog.querySelector('#place-list-content');
   content.replaceChildren();
   if (entries.length) {
-    const sortedEntries = [...entries].sort((a, b) => a.place.name.localeCompare(b.place.name, 'en'));
+    const sortedEntries = filter === 'trips' ? entries : [...entries].sort((a, b) => a.place.name.localeCompare(b.place.name, 'en'));
     for (const { place, marker } of sortedEntries) {
       const section = document.createElement('section');
       const { review } = placePresentation(place, filter);
@@ -152,13 +153,43 @@ function openPlaceList(map, category, filter, region, entries) {
   showMapDialog(dialog);
 }
 
-function setUpFilters(map, entries, placesById, tastings, icons) {
+function roundRoute(coordinates) {
+  if (coordinates.length < 3) return coordinates;
+  const points = coordinates.map(point => L.latLng(point));
+  const rounded = [points[0]];
+  for (let i = 1; i < points.length - 1; i++) {
+    const [before, corner, after] = points.slice(i - 1, i + 2);
+    const incoming = before.distanceTo(corner);
+    const outgoing = corner.distanceTo(after);
+    const trim = 0.2 * Math.min(incoming, outgoing);
+    if (!trim) {
+      rounded.push(corner);
+      continue;
+    }
+    const start = trim / incoming;
+    const end = trim / outgoing;
+    for (let step = 0; step <= 6; step++) {
+      const t = step / 6;
+      const a = (1 - t) ** 2 * start;
+      const b = t ** 2 * end;
+      rounded.push([
+        corner.lat + a * (before.lat - corner.lat) + b * (after.lat - corner.lat),
+        corner.lng + a * (before.lng - corner.lng) + b * (after.lng - corner.lng)
+      ]);
+    }
+  }
+  rounded.push(points.at(-1));
+  return rounded;
+}
+
+function setUpFilters(map, entries, placesById, tastings, trips, icons) {
   const buttons = [...document.querySelectorAll('.filters button[data-filter]')];
   const description = document.querySelector('#filter-description');
   const panel = document.querySelector('#filter-places');
   const panelBox = panel.closest('.map-info');
   const regionList = document.querySelector('#region-places');
   const regionPanel = regionList.closest('.region-panel');
+  const regionHeading = regionPanel.querySelector('h2');
   const panelStack = panelBox.closest('.map-panel-stack');
   const panelScroll = panelStack?.querySelector('.map-panel-scroll');
   const closePanels = setUpPanelToggles(map, panelStack);
@@ -182,7 +213,7 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
     [panelScroll, panelBox, regionPanel].forEach(element => panelObserver.observe(element));
   }
 
-  function frameRegion(places) {
+  function frameRoute(coordinates) {
     const bounds = map.getContainer().getBoundingClientRect();
     const top = Math.ceil(title.getBoundingClientRect().bottom - bounds.top) + 24;
     const stackRect = panelStack?.getBoundingClientRect();
@@ -192,11 +223,75 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
       Math.min(bounds.bottom, ...visiblePanels.map(rect => rect.top));
     const bottom = Math.ceil(bounds.bottom - panelTop) + 24;
     map.closePopup();
-    map.fitBounds(places.map(({ marker }) => marker.getLatLng()), {
+    map.fitBounds(coordinates, {
       paddingTopLeft: [28, top],
       paddingBottomRight: [28, Math.min(bottom, Math.max(24, bounds.height - top - 80))],
       maxZoom: CITY_ZOOM
     });
+  }
+
+  function showTrips(accessible) {
+    const entriesById = new Map(accessible.map(entry => [entry.place.id, entry]));
+
+    function showTrip(trip, frame = true) {
+      map.closePopup();
+      pins.clearLayers();
+      if (trip.showRoute && trip.coordinates.length > 1) {
+        L.polyline(roundRoute(trip.coordinates), {
+          className: 'trip-route',
+          color: getComputedStyle(map.getContainer()).getPropertyValue('--ink').trim(),
+          weight: 4, lineCap: 'round', lineJoin: 'round', interactive: false, smoothFactor: 0.2
+        }).addTo(pins);
+      }
+      trip.stops.forEach(({ marker }) => pins.addLayer(marker));
+      if (frame) frameRoute(trip.coordinates);
+    }
+
+    const visibleTrips = trips.filter(trip => fullMap || !trip.hidden).map(trip => ({
+      name: trip.name,
+      showRoute: trip.showRoute,
+      coordinates: trip.route.flatMap(point => {
+        if (Array.isArray(point)) return [point];
+        const entry = entriesById.get(point);
+        return entry ? [entry.marker.getLatLng()] : [];
+      }),
+      stops: [...new Set(trip.route)].flatMap(point => {
+        const entry = entriesById.get(point);
+        return entry ? [entry] : [];
+      })
+    })).filter(trip => trip.coordinates.length);
+
+    if (!visibleTrips.length) {
+      regionList.append(text('p', 'No trips logged yet.'));
+      return;
+    }
+
+    for (const trip of visibleTrips) {
+      for (const { place, marker } of trip.stops) {
+        let card;
+        marker.setIcon(icons.all);
+        marker.setPopupContent(() => card ??= reviewCard(place, 'trips', placesById, tastings));
+      }
+      const button = text('button', trip.name);
+      button.type = 'button';
+      button.onclick = () => {
+        closePanels();
+        showTrip(trip);
+      };
+      const stops = text('button', '(food stops)', 'view-list');
+      stops.type = 'button';
+      stops.setAttribute('aria-label', `View food stops for ${trip.name}`);
+      stops.setAttribute('aria-haspopup', 'dialog');
+      stops.onclick = () => {
+        showTrip(trip, false);
+        openPlaceList(map, 'Food stops', 'trips', trip.name, trip.stops);
+      };
+      const row = document.createElement('div');
+      row.className = 'region-row';
+      row.append(button, stops);
+      regionList.append(row);
+    }
+    showTrip(visibleTrips[0]);
   }
 
   function select(filter) {
@@ -217,6 +312,11 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
     panel.replaceChildren();
     regionList.replaceChildren();
     const accessible = fullMap ? entries : entries.filter(({ place }) => !place.hidden);
+    regionHeading.textContent = filter === 'trips' ? 'Trips' : 'See all places in...';
+    if (filter === 'trips') {
+      showTrips(accessible);
+      return;
+    }
     const visible = accessible.filter(({ place }) => matches(place));
     for (const { place, marker } of visible) {
       let card;
@@ -247,7 +347,7 @@ function setUpFilters(map, entries, placesById, tastings, icons) {
       button.type = 'button';
       button.onclick = () => {
         closePanels();
-        frameRegion(target);
+        frameRoute(target.map(({ marker }) => marker.getLatLng()));
       };
       const listButton = text('button', '(view list)', 'view-list');
       listButton.type = 'button';
@@ -349,8 +449,8 @@ async function start() {
     showStatus('The map could not load. Check your connection and reload.');
     return;
   }
-  const [places, tastings] = await Promise.all([
-    readJSON('./places.json'), readJSON('./tastings.json')
+  const [places, tastings, trips] = await Promise.all([
+    readJSON('./places.json'), readJSON('./tastings.json'), readJSON('./trips.json')
   ]);
   const placesById = new Map(places.filter(place => place.id).map(place => [place.id, place]));
   const map = L.map('map').setView(PHILADELPHIA_CENTER, CITY_ZOOM);
@@ -365,11 +465,11 @@ async function start() {
     });
     return { place, marker };
   });
-  setUpFilters(map, entries, placesById, tastings, icons);
+  setUpFilters(map, entries, placesById, tastings, trips, icons);
   await addStreetMap(map);
 }
 
 start().catch(error => {
   console.error('Food map initialization failed:', error);
-  showStatus('The food map could not start. Check places.json and tastings.json, then reload.');
+  showStatus('The food map could not start. Check places.json, tastings.json, and trips.json, then reload.');
 });
