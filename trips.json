@@ -1,5 +1,61 @@
 [
   {
+    "name": "Seattle, Spring 2022",
+    "route": [
+      "xian-noodles-udistrict",
+      "skalka",
+      "pike-place-market",
+      "spinasse",
+      "musashis-seattle",
+      "zylberschteins",
+      "chengdu-taste-seattle"
+    ]
+  },
+  {
+    "name": "Hong Kong & Taiwan, Summer 2023",
+    "route": [
+      "hing-kee-claypot-rice",
+      "little-bao-hong-kong",
+      "coco-ichibanya-hysan-place",
+      "sijie-sichuan",
+      "lei-garden-wan-chai",
+      "liulitutun-noodles-hualien",
+      "silks-palace-taipei",
+      "sinchao-rice-shoppe",
+      "a-mei-teahouse",
+      "din-tai-fung-a13",
+      "ice-world-linjiang",
+      "intercontinental-kaohsiung",
+      "shanghainese-dumpling-grand-hi-lai"
+    ]
+  },
+  {
+    "name": "Los Angeles, Spring 2024",
+    "route": [
+      "channel-islands-santa-cruz",
+      "zankou-chicken-pasadena",
+      "portos-glendale",
+      "bang-bang-noodles-culver-city",
+      "chengdu-impression-arcadia",
+      "bulgarini-vino-cucina"
+    ]
+  },
+  {
+    "name": "Beijing, Winter 2024",
+    "route": [
+      "kings-joy",
+      "jubaoyuan-summer-palace",
+      "juqi-wangfujing",
+      "xibei-financial-street",
+      "badaling-donkey-huoshao",
+      "najia-xiaoguan-798",
+      "dongting-chuxiang-financial-street",
+      "jiang-huanghou-jianbing-tiantan",
+      "fangshan-teahouse-beihai",
+      "muyixuan-niujie"
+    ]
+  },
+  {
     "name": "Italy, Summer 2026",
     "route": [
       [
@@ -55,62 +111,6 @@
       "il-priscio-duomo",
       "via-pasteria-corso-italia",
       "acetaia-giusti-modena"
-    ]
-  },
-  {
-    "name": "Seattle, Spring 2022",
-    "route": [
-      "xian-noodles-udistrict",
-      "skalka",
-      "pike-place-market",
-      "spinasse",
-      "musashis-seattle",
-      "zylberschteins",
-      "chengdu-taste-seattle"
-    ]
-  },
-  {
-    "name": "Hong Kong & Taiwan, Summer 2023",
-    "route": [
-      "hing-kee-claypot-rice",
-      "little-bao-hong-kong",
-      "coco-ichibanya-hysan-place",
-      "sijie-sichuan",
-      "lei-garden-wan-chai",
-      "liulitutun-noodles-hualien",
-      "silks-palace-taipei",
-      "sinchao-rice-shoppe",
-      "a-mei-teahouse",
-      "din-tai-fung-a13",
-      "ice-world-linjiang",
-      "intercontinental-kaohsiung",
-      "shanghainese-dumpling-grand-hi-lai"
-    ]
-  },
-  {
-    "name": "Los Angeles, Spring 2024",
-    "route": [
-      "channel-islands-santa-cruz",
-      "zankou-chicken-pasadena",
-      "portos-glendale",
-      "bang-bang-noodles-culver-city",
-      "chengdu-impression-arcadia",
-      "bulgarini-vino-cucina"
-    ]
-  },
-  {
-    "name": "Beijing, Winter 2024",
-    "route": [
-      "kings-joy",
-      "jubaoyuan-summer-palace",
-      "juqi-wangfujing",
-      "xibei-financial-street",
-      "badaling-donkey-huoshao",
-      "najia-xiaoguan-798",
-      "dongting-chuxiang-financial-street",
-      "jiang-huanghou-jianbing-tiantan",
-      "fangshan-teahouse-beihai",
-      "muyixuan-niujie"
     ]
   }
 ]

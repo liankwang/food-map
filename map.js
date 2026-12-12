@@ -233,20 +233,6 @@ function setUpFilters(map, entries, placesById, tastings, trips, icons) {
   function showTrips(accessible) {
     const entriesById = new Map(accessible.map(entry => [entry.place.id, entry]));
 
-    function showTrip(trip, frame = true) {
-      map.closePopup();
-      pins.clearLayers();
-      if (trip.showRoute && trip.coordinates.length > 1) {
-        L.polyline(roundRoute(trip.coordinates), {
-          className: 'trip-route',
-          color: getComputedStyle(map.getContainer()).getPropertyValue('--ink').trim(),
-          weight: 4, lineCap: 'round', lineJoin: 'round', interactive: false, smoothFactor: 0.2
-        }).addTo(pins);
-      }
-      trip.stops.forEach(({ marker }) => pins.addLayer(marker));
-      if (frame) frameRoute(trip.coordinates);
-    }
-
     const visibleTrips = trips.filter(trip => fullMap || !trip.hidden).map(trip => ({
       name: trip.name,
       showRoute: trip.showRoute,
@@ -267,31 +253,36 @@ function setUpFilters(map, entries, placesById, tastings, trips, icons) {
     }
 
     for (const trip of visibleTrips) {
+      if (trip.showRoute && trip.coordinates.length > 1) {
+        L.polyline(roundRoute(trip.coordinates), {
+          className: 'trip-route',
+          color: getComputedStyle(map.getContainer()).getPropertyValue('--ink').trim(),
+          weight: 4, lineCap: 'round', lineJoin: 'round', interactive: false, smoothFactor: 0.2
+        }).addTo(pins);
+      }
       for (const { place, marker } of trip.stops) {
         let card;
         marker.setIcon(icons.all);
         marker.setPopupContent(() => card ??= reviewCard(place, 'trips', placesById, tastings));
+        pins.addLayer(marker);
       }
       const button = text('button', trip.name);
       button.type = 'button';
       button.onclick = () => {
         closePanels();
-        showTrip(trip);
+        frameRoute(trip.coordinates);
       };
-      const stops = text('button', '(food stops)', 'view-list');
+      const stops = text('button', '(view list)', 'view-list');
       stops.type = 'button';
-      stops.setAttribute('aria-label', `View food stops for ${trip.name}`);
+      stops.setAttribute('aria-label', `View list for ${trip.name}`);
       stops.setAttribute('aria-haspopup', 'dialog');
-      stops.onclick = () => {
-        showTrip(trip, false);
-        openPlaceList(map, 'Food stops', 'trips', trip.name, trip.stops);
-      };
+      stops.onclick = () => openPlaceList(map, 'Food stops', 'trips', trip.name, trip.stops);
       const row = document.createElement('div');
       row.className = 'region-row';
       row.append(button, stops);
       regionList.append(row);
     }
-    showTrip(visibleTrips[0]);
+    frameRoute(visibleTrips.flatMap(trip => trip.coordinates));
   }
 
   function select(filter) {
